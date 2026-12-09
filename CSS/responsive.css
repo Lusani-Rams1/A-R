@@ -1,0 +1,131 @@
+/* TABLETS */
+@media (max-width: 1024px) {
+
+    .navbar {
+        min-height: 85px;
+    }
+
+    .brand-logo {
+        width: 145px;
+    }
+
+    .nav-menu {
+       gap: 18px;
+    }
+
+    .hero {
+        min-height: 600px;
+    }
+
+    .hero h1 {
+        font-size: 58px;
+    }
+
+}
+
+/* MOBILE DEVICES */
+@media (max-width: 768px) {
+
+    .navbar {
+        min-height: 80px;
+    }
+
+    .brand-logo {
+        width: 135px;
+        height: 70px;
+    }
+
+    /* Show mobile menu button */
+    .menu-toggle {
+        display: block;
+        z-index: 1002;
+    }
+
+    /* Mobile navigation */
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--background);
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 5% 25px;
+        box-shadow: var(--shadow);
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: var(--transition);
+    }
+
+    .nav-menu.active {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .nav-link {
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(128, 45, 72, 0.1);
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+
+    .nav-cta {
+        text-align: center;
+        margin-top: 18px;
+    }
+
+    /* Hero */
+    .hero {
+        min-height: 600px;
+
+        background-position: 60% center;
+    }
+
+    .hero-content {
+        padding-block: 80px;
+    }
+
+    .hero h1 {
+        font-size: clamp(40px, 9vw, 55px);
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 260px;
+    }
+
+    .hero-bottom {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+}
+
+/* SMALL MOBILE DEVICES */
+@media (max-width: 400px) {
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+}
