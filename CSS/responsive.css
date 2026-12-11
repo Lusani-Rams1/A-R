@@ -129,3 +129,77 @@
     }
 
 }
+
+/* SERVICES RESPONSIVENESS */
+/* TABLETS */
+@media (max-width: 1024px) {
+
+    .services-section {
+        padding: 85px 0;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+    .service-image {
+        height: 230px;
+    }
+
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+    .services-section {
+        padding: 70px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 40px;
+    }
+
+    .section-heading h2 {
+        font-size: 36px;
+    }
+
+    .section-heading p {
+        font-size: 13px;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .service-image {
+        height: 240px;
+    }
+
+    .service-content {
+        padding: 25px 22px;
+    }
+
+    .service-content p {
+        min-height: auto;
+    }
+
+    .services-footer {
+        margin-top: 40px;
+    }
+
+}
+
+/* SMALL MOBILE */
+@media (max-width: 400px) {
+
+    .section-heading h2 {
+        font-size: 31px;
+    }
+
+    .service-image {
+        height: 210px;
+    }
+
+}
