@@ -60,4 +60,39 @@ document.addEventListener('DOMContentLoaded', () => {
 
     });
 
+    // GALLERY CATEGORY FILTERS//
+
+    const galleryFilters = document.querySelectorAll('.gallery-filter');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    galleryFilters.forEach(filter => {
+
+        filter.addEventListener('click', () => {
+
+            const selectedCategory = filter.dataset.filter;
+
+            // Update active filter
+            galleryFilters.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            filter.classList.add('active');
+
+            // Filter gallery items
+            galleryItems.forEach(item => {
+
+                const itemCategory = item.dataset.category;
+
+                const shouldShow =
+                    selectedCategory === 'all' ||
+                    selectedCategory === itemCategory;
+
+                item.classList.toggle('hidden', !shouldShow);
+
+            });
+
+        });
+
+    });
+
 });
