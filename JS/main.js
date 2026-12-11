@@ -61,7 +61,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // GALLERY CATEGORY FILTERS//
-
     const galleryFilters = document.querySelectorAll('.gallery-filter');
     const galleryItems = document.querySelectorAll('.gallery-item');
 
@@ -94,5 +93,27 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
     });
+
+    // CONTACT FORM - TEMPORARY FRONTEND HANDLER// 
+    const enquiryForm = document.getElementById('enquiryForm');
+    const formStatus = document.getElementById('formStatus');
+
+    if (enquiryForm) {
+
+        enquiryForm.addEventListener('submit', (event) => {
+
+            event.preventDefault();
+
+            if (!enquiryForm.checkValidity()) {
+                enquiryForm.reportValidity();
+                return;
+            }
+
+            formStatus.textContent =
+                'The form layout is ready. Connect the backend to enable enquiry submissions.';
+
+        });
+
+    }
 
 });

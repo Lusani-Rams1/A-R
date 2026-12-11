@@ -426,3 +426,64 @@
     }
 
 }
+
+/* CONTACT RESPONSIVENESS */
+@media (max-width: 1024px) {
+
+    .contact-container {
+        gap: 40px;
+    }
+
+    .contact-form-wrapper {
+        padding: 30px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .contact-section {
+        padding: 75px 0;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 45px;
+
+        margin-top: 40px;
+    }
+
+    .contact-info h3 {
+        font-size: 34px;
+    }
+
+    .contact-form-wrapper {
+        padding: 28px 22px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .contact-info h3 {
+        font-size: 30px;
+    }
+
+    .form-heading h3 {
+        font-size: 26px;
+    }
+
+    .service-checkboxes {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form-wrapper {
+        padding: 24px 17px;
+    }
+
+}
