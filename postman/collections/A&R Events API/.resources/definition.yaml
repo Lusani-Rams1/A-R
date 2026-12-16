@@ -1,0 +1,8 @@
+$kind: collection
+name: A&R Events API
+description: Endpoints implemented in the A&R Events Express backend (backend/server.js).
+variables:
+  - key: base_url
+    value: 'http://localhost:5000'
+  - key: admin_token
+    value: ''

@@ -1,0 +1,25 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/api/quotations'
+order: 4000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "eventType": "Wedding",
+      "eventDate": "2027-06-20",
+      "eventVenue": "Garden Venue",
+      "eventLocation": "Johannesburg",
+      "guestCount": 100,
+      "eventTime": "14:00",
+      "services": ["Decor"],
+      "budget": "R20000 - R50000",
+      "theme": "Rustic",
+      "requirements": "Outdoor setup",
+      "fullName": "Jane Doe",
+      "email": "jane@example.com",
+      "phone": "0123456789",
+      "preferredContact": "email"
+    }
