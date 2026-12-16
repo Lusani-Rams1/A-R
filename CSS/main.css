@@ -1769,3 +1769,182 @@ img {
 .footer-credit {
     letter-spacing: 1px;
 }
+
+/* QUOTATION FORM */
+.quotation-form {
+    max-width: 950px;
+    margin: 50px auto;
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
+}
+
+.form-section {
+    padding: 30px 0;
+    border-bottom: 1px solid #e9e5e5;
+}
+
+.form-section:first-child {
+    padding-top: 0;
+}
+
+.form-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.form-heading > span {
+    background: var(--primary-dark);
+    color: #fff;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.form-heading h3 {
+    margin: 0 0 6px;
+}
+
+.form-heading p {
+    margin: 0;
+    color: #777;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    background: #fff;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-dark);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.service-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.service-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #e5e0e0;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.service-option:hover {
+    border-color: var(--primary-dark);
+}
+
+.service-option input {
+    accent-color: var(--primary-dark);
+    width: 17px;
+    height: 17px;
+}
+
+.form-submit {
+    padding-top: 30px;
+    text-align: center;
+}
+
+.form-submit p {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+    .quotation-form {
+        padding: 25px 18px;
+    }
+
+    .form-grid,
+    .service-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* QUOTATION PAGE INTRO ALIGNMENT */
+/* Hero section */
+.quotation-hero {
+    text-align: center;
+}
+
+.quotation-hero .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.quotation-hero h1 {
+    text-align: center;
+}
+
+.quotation-hero p {
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Introduction below hero */
+.quotation-intro {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+.quotation-intro h2 {
+    text-align: center;
+}
+
+.quotation-intro p {
+    margin-left: auto;
+    margin-right: auto;
+}
