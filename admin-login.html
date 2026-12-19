@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administrator Login | A&R Events</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="CSS/admin.css">
+</head>
+
+<body class="admin-login-page">
+
+    <main class="login-container">
+
+        <section class="login-card">
+
+            <div class="login-brand">
+                <h1>A&R <span>Events</span></h1>
+                <p>ADMINISTRATION PORTAL</p>
+            </div>
+
+            <div class="login-heading">
+                <h2>Welcome Back</h2>
+                <p>Sign in to access your administration dashboard.</p>
+            </div>
+
+            <form id="adminLoginForm">
+
+                <div class="login-form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your administrator email"
+                        required
+                    >
+                </div>
+
+                <div class="login-form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <p id="loginMessage" role="alert"></p>
+
+                <button type="submit" id="loginButton">
+                    Sign In
+                </button>
+
+            </form>
+
+            <div class="login-footer">
+                <p>Secure Administrator Access</p>
+                <a href="index.html">← Back to Website</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="JS/admin.js"></script>
+
+</body>
+</html>

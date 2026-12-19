@@ -2,3 +2,18 @@ $kind: http-request
 method: GET
 url: '{{base_url}}/api/health'
 order: 2000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status code is 200', function () {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Response time is under 2000ms', function () {
+        pm.expect(pm.response.responseTime).to.be.below(2000);
+      });
+      pm.test('API and database are connected', function () {
+        const json = pm.response.json();
+        pm.expect(json.status).to.eql('success');
+        pm.expect(json.message).to.be.a('string');
+      });

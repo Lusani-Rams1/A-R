@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>A&R Admin Login Test</title>
+</head>
+
+<body>
+
+    <h2>Test Administrator Login</h2>
+
+    <form id="loginForm">
+        <input type="email" id="email" placeholder="Admin email" required>
+        <br><br>
+
+        <input type="password" id="password" placeholder="Admin password" required>
+        <br><br>
+
+        <button type="submit">Test Login</button>
+    </form>
+
+    <pre id="result"></pre>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const result = document.getElementById("result");
+            result.textContent = "Testing login...";
+
+            try {
+                // 1. Administrator login
+                const response = await fetch(
+                    "http://localhost:5000/api/admin/auth/login",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            email: document.getElementById("email").value,
+                            password: document.getElementById("password").value
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    result.textContent = data.message;
+                    return;
+                }
+
+                // 2. Retrieve quotations
+                const quotationsResponse = await fetch(
+                    "http://localhost:5000/api/admin/quotations",
+                    {
+                        method: "GET",
+                        headers: {
+                            "Authorization": `Bearer ${data.token}`
+                        }
+                    }
+                );
+
+                const quotationsData = await quotationsResponse.json();
+
+                if (!quotationsResponse.ok) {
+                    result.textContent = JSON.stringify(quotationsData, null, 2);
+                    return;
+                }
+
+                // 3. Find the first quotation
+                const quotationId = quotationsData.quotations[0]?.quotation_id;
+
+                if (!quotationId) {
+                    result.textContent = "No quotations available to test.";
+                    return;
+                }
+
+                // 4. Update quotation status
+                const updateResponse = await fetch(
+                    `http://localhost:5000/api/admin/quotations/${quotationId}/status`,
+                    {
+                        method: "PATCH",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": `Bearer ${data.token}`
+                        },
+                        body: JSON.stringify({
+                            status: "Under Review",
+                            changeNote: "Administrator started reviewing this quotation."
+                        })
+                    }
+                );
+
+                const updateData = await updateResponse.json();
+
+
+                const historyResponse = await fetch(
+                    `http://localhost:5000/api/admin/quotations/${quotationId}/history`,
+                    {
+                        method: "GET",
+                        headers: {
+                            "Authorization": `Bearer ${data.token}`
+                        }
+                    }
+                );
+
+                const historyData = await historyResponse.json();
+
+                // 5. Display results
+                result.textContent = JSON.stringify({
+                login: data.message,
+                quotationId: quotationId,
+                update: updateData,
+                history: historyData
+            }, null, 2);
+
+            } catch (error) {
+                result.textContent = "Connection error: " + error.message;
+            }
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | A&R Events</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="CSS/admin.css">
+    <link rel="stylesheet" href="CSS/responsive.css">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+
+            <div class="admin-brand">
+                <h2>A&R <span>Events</span></h2>
+                <p>ADMINISTRATION</p>
+            </div>
+
+           <nav class="admin-navigation">
+                <a href="#dashboard" class="active">Dashboard</a>
+                <a href="#quotations">Quotations</a>
+                <a href="#customers">Customers</a>
+                <a href="#followUps">Follow-Ups</a>
+                <a href="#history">Activity History</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button id="logoutBtn" type="button">Log Out</button>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-main">
+
+            <!-- HEADER -->
+            <header class="admin-header">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to your A&R Events administration panel.</p>
+                </div>
+
+                <div class="admin-profile">
+                    <span id="adminInitials">AD</span>
+
+                    <div>
+                        <strong id="adminName">Administrator</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+
+            </header>
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Overview</h2>
+                    <p>Monitor your quotation requests and business activity.</p>
+                </div>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <p>Total Quotations</p>
+                        <h3 id="totalQuotations">0</h3>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Pending</p>
+                        <h3 id="pendingQuotations">0</h3>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Under Review</p>
+                        <h3 id="reviewQuotations">0</h3>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Accepted</p>
+                        <h3 id="acceptedQuotations">0</h3>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- QUOTATIONS -->
+            <section id="quotations" class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Quotation Requests</h2>
+                    <p>Manage and review customer quotation requests.</p>
+                </div>
+
+                <div class="quotation-toolbar">
+
+                    <input type="search" id="quotationSearch" placeholder="Search by customer or reference...">
+
+                    <select id="statusFilter">
+                        <option value="">All statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Under Review">Under Review</option>
+                        <option value="Quoted">Quoted</option>
+                        <option value="Accepted">Accepted</option>
+                        <option value="Declined">Declined</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table class="quotation-table">
+
+                        <thead>
+                            <tr>
+                                <th>Reference</th>
+                                <th>Customer</th>
+                                <th>Event</th>
+                                <th>Event Date</th>
+                                <th>Guests</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="quotationTableBody">
+                            <tr>
+                                <td colspan="7">Loading quotations...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+     QUOTATION FOLLOW-UP MANAGEMENT
+========================================= -->
+
+            <section id="followUps" class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Quotation Follow-Up Management</h2>
+                    <p>Track customer communication and manage quotation follow-ups.</p>
+                </div>
+
+                <!-- CREATE FOLLOW-UP -->
+                <div class="admin-panel follow-up-form-panel">
+
+                    <h3>Schedule a Follow-Up</h3>
+                    <p>Create a reminder to contact a customer about their quotation.</p>
+
+                    <form id="followUpForm">
+
+                        <div class="form-group">
+                            <label for="followUpQuotationId">Quotation ID</label>
+                            <input type="number" id="followUpQuotationId" min="1" placeholder="Enter quotation ID"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="followUpDate">Follow-Up Date</label>
+                            <input type="datetime-local" id="followUpDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="followUpNote">Follow-Up Note</label>
+                            <textarea id="followUpNote" rows="4" placeholder="Enter follow-up details..."></textarea>
+                        </div>
+
+                        <button type="submit" id="createFollowUpBtn">
+                            Schedule Follow-Up
+                        </button>
+
+                        <p id="followUpFormMessage" role="status" aria-live="polite"></p>
+
+                    </form>
+
+                </div>
+
+                <!-- FOLLOW-UP FILTERS -->
+                <div class="quotation-toolbar">
+
+                    <input type="search" id="followUpSearch" placeholder="Search customer or quotation...">
+
+                    <select id="followUpStatusFilter">
+                        <option value="">All Follow-Up Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Contacted">Contacted</option>
+                        <option value="Responded">Responded</option>
+                        <option value="No Response">No Response</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                </div>
+
+                <!-- FOLLOW-UP TABLE -->
+                <div class="table-container">
+
+                    <table class="quotation-table">
+
+                        <thead>
+                            <tr>
+                                <th>Quotation Reference</th>
+                                <th>Customer</th>
+                                <th>Follow-Up Date</th>
+                                <th>Follow-Up Note</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="followUpsTableBody">
+                            <tr>
+                                <td colspan="6">Loading follow-ups...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- =========================================
+     QUOTATION ANALYTICS
+========================================= -->
+
+            <section class="dashboard-section" id="quotationAnalytics">
+
+                <div class="section-heading">
+                    <h2>Quotation Analytics</h2>
+                    <p>Monitor quotation performance and customer decisions.</p>
+                </div>
+
+                <!-- QUOTATION STATISTICS -->
+                <div class="stats-grid quotation-analytics-stats">
+
+                    <div class="stat-card">
+                        <p>Total Quotations</p>
+                        <h3 id="analyticsTotalQuotations">0</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Accepted Quotations</p>
+                        <h3 id="analyticsAccepted">0</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Acceptance Rate</p>
+                        <h3 id="analyticsAcceptanceRate">0%</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Estimated Value</p>
+                        <h3 id="analyticsEstimatedValue">R0.00</h3>
+                    </div>
+
+                </div>
+
+                <!-- QUOTATION STATUS BREAKDOWN -->
+                <div class="analytics-grid quotation-status-grid">
+
+                    <div class="analytics-card">
+                        <h3>Quotation Status Breakdown</h3>
+                        <p>Distribution of quotations by their current status.</p>
+
+                        <div class="analytics-chart">
+                            <canvas id="quotationStatusChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <h3>Monthly Quotation Submissions</h3>
+                        <p>Quotation requests received over the last six months.</p>
+
+                        <div class="analytics-chart">
+                            <canvas id="monthlyQuotationChart"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ============================================
+     QUOTATION PERFORMANCE
+============================================ -->
+
+            <section class="dashboard-section" id="quotationPerformance">
+
+                <div class="section-heading">
+                    <h2>Quotation Performance</h2>
+                    <p>Monitor quotation processing efficiency and customer decisions.</p>
+                </div>
+
+                <div class="stats-grid quotation-performance-stats">
+
+                    <div class="stat-card">
+                        <p>Average Review Time</p>
+                        <h3 id="averageReviewTime">--</h3>
+                        <small>Time taken to begin reviewing quotations</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Average Quotation Turnaround</p>
+                        <h3 id="averageQuotationTime">--</h3>
+                        <small>Time taken to issue quotations</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Awaiting Customer Response</p>
+                        <h3 id="awaitingResponse">0</h3>
+                        <small>Quotations currently marked as Quoted</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Accepted Quotations</p>
+                        <h3 id="performanceAccepted">0</h3>
+                        <small>Successfully accepted quotations</small>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- CUSTOMER MANAGEMENT -->
+            <section id="customers" class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Customer Management</h2>
+                    <p>View customers who have submitted quotation requests.</p>
+                </div>
+
+                <!-- CUSTOMER INSIGHTS -->
+                <div class="dashboard-stats customer-insights">
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <p>Total Customers</p>
+                            <h3 id="totalCustomersStat">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <p>New Customers This Month</p>
+                            <h3 id="newCustomersStat">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <p>Total Quotations</p>
+                            <h3 id="customerTotalQuotationsStat">0</h3>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- CUSTOMER ANALYTICS -->
+                <div class="customer-analytics">
+
+                    <div class="section-heading">
+                        <h3>Customer Analytics</h3>
+                        <p>Track customer registrations and quotation activity over the last six months.</p>
+                    </div>
+
+                    <div class="analytics-grid">
+
+                        <div class="admin-panel analytics-card">
+
+                            <div class="analytics-card-heading">
+                                <h3>Customer Registrations</h3>
+                                <p>Monthly new customer registrations</p>
+                            </div>
+
+                            <div class="chart-container">
+                                <canvas id="customerRegistrationChart"></canvas>
+                            </div>
+
+                        </div>
+
+                        <div class="admin-panel analytics-card">
+
+                            <div class="analytics-card-heading">
+                                <h3>Quotation Submissions</h3>
+                                <p>Monthly quotation requests received</p>
+                            </div>
+
+                            <div class="chart-container">
+                                <canvas id="quotationSubmissionChart"></canvas>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- TOP CUSTOMERS -->
+                <div class="admin-panel top-customers-panel">
+
+                    <div class="section-heading">
+                        <h3>Top Customers</h3>
+                        <p>Customers ranked by number of quotations submitted.</p>
+                    </div>
+
+                    <div class="table-container">
+
+                        <table class="quotation-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Total Quotations</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="topCustomersTableBody">
+                                <tr>
+                                    <td colspan="3">Loading top customers...</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- CUSTOMER SEARCH -->
+                <div class="table-toolbar">
+
+                    <input type="search" id="customerSearch" placeholder="Search customers by name, email or phone..."
+                        autocomplete="off">
+
+                </div>
+
+                <!-- CUSTOMER TABLE -->
+                <div class="table-container">
+
+                    <table class="quotation-table">
+
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Email Address</th>
+                                <th>Phone Number</th>
+                                <th>Total Quotations</th>
+                                <th>Registered Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="customersTableBody">
+                            <tr>
+                                <td colspan="6">Loading customers...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- ACTIVITY HISTORY -->
+            <section id="history" class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Activity History</h2>
+                    <p>Track administrator updates to quotation requests.</p>
+                </div>
+
+                <div class="table-container">
+
+                    <table class="quotation-table">
+
+                        <thead>
+                            <tr>
+                                <th>Quotation Reference</th>
+                                <th>Customer</th>
+                                <th>Previous Status</th>
+                                <th>New Status</th>
+                                <th>Admin Note</th>
+                                <th>Updated By</th>
+                                <th>Date &amp; Time</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="activityTableBody">
+                            <tr>
+                                <td colspan="7">Loading activity history...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- QUOTATION DETAILS MODAL -->
+    <dialog id="quotationDetailsDialog" class="quotation-modal">
+
+        <div class="quotation-modal-header">
+
+            <div>
+                <h2>Quotation Details</h2>
+                <p>Review the customer's event request.</p>
+            </div>
+
+            <button type="button" id="closeQuotationModal">
+                &times;
+            </button>
+
+        </div>
+
+        <div class="quotation-modal-content">
+
+            <!-- CUSTOMER INFORMATION -->
+            <section>
+
+                <h3>Customer Information</h3>
+
+                <p>
+                    <strong>Name:</strong>
+                    <span id="detailCustomerName"></span>
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    <span id="detailCustomerEmail"></span>
+                </p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    <span id="detailCustomerPhone"></span>
+                </p>
+
+                <p>
+                    <strong>Preferred Contact:</strong>
+                    <span id="detailPreferredContact"></span>
+                </p>
+
+            </section>
+
+            <!-- EVENT INFORMATION -->
+            <section>
+
+                <h3>Event Information</h3>
+
+                <p><strong>Event Type:</strong> <span id="detailEventType"></span></p>
+                <p><strong>Date:</strong> <span id="detailEventDate"></span></p>
+                <p><strong>Venue:</strong> <span id="detailVenue"></span></p>
+                <p><strong>Location:</strong> <span id="detailLocation"></span></p>
+                <p><strong>Guests:</strong> <span id="detailGuests"></span></p>
+                <p><strong>Time:</strong> <span id="detailEventTime"></span></p>
+
+            </section>
+
+            <!-- REQUESTED SERVICES -->
+            <section>
+
+                <h3>Requested Services</h3>
+                <p id="detailServices"></p>
+
+            </section>
+
+            <!-- ADDITIONAL REQUIREMENTS -->
+            <section>
+
+                <h3>Additional Requirements</h3>
+
+                <p><strong>Budget:</strong> <span id="detailBudget"></span></p>
+                <p><strong>Theme:</strong> <span id="detailTheme"></span></p>
+                <p><strong>Requirements:</strong> <span id="detailRequirements"></span></p>
+
+            </section>
+
+            <!-- QUOTATION INFORMATION -->
+            <section>
+
+                <h3>Quotation Information</h3>
+
+                <p><strong>Reference:</strong> <span id="detailReference"></span></p>
+                <p><strong>Current Status:</strong> <span id="detailStatus"></span></p>
+                <p><strong>Estimated Amount:</strong> <span id="detailAmount"></span></p>
+                <p><strong>Admin Notes:</strong> <span id="detailAdminNotes"></span></p>
+
+            </section>
+
+            <!-- UPDATE QUOTATION -->
+            <section class="status-update-section">
+
+                <h3>Update Quotation</h3>
+
+                <label for="newQuotationStatus">New Status</label>
+
+                <select id="newQuotationStatus">
+                    <option value="">Select a status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Under Review">Under Review</option>
+                    <option value="Quoted">Quoted</option>
+                    <option value="Accepted">Accepted</option>
+                    <option value="Declined">Declined</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+
+                <label for="quotationAdminNote">Admin Note</label>
+
+                <textarea id="quotationAdminNote" rows="4" placeholder="Type your admin note here..."></textarea>
+
+                <button type="button" id="updateQuotationStatusBtn">
+                    Update Status
+                </button>
+
+                <p id="statusUpdateMessage" role="status" aria-live="polite">
+                </p>
+
+            </section>
+
+        </div>
+
+    </dialog>
+
+    <!-- CUSTOMER PROFILE DIALOG -->
+    <dialog id="customerProfileDialog" class="quotation-dialog">
+
+        <div class="quotation-modal-content">
+
+            <div class="modal-header">
+                <h2>Customer Profile</h2>
+
+                <button type="button" id="closeCustomerProfile" class="modal-close-btn">
+                    &times;
+                </button>
+            </div>
+
+            <!-- CUSTOMER DETAILS -->
+            <section>
+                <h3>Customer Information</h3>
+
+                <p><strong>Name:</strong> <span id="profileCustomerName"></span></p>
+                <p><strong>Email:</strong> <span id="profileCustomerEmail"></span></p>
+                <p><strong>Phone:</strong> <span id="profileCustomerPhone"></span></p>
+                <p><strong>Registered:</strong> <span id="profileCustomerDate"></span></p>
+                <p><strong>Total Quotations:</strong> <span id="profileTotalQuotations"></span></p>
+            </section>
+
+            <!-- CUSTOMER QUOTATION HISTORY -->
+            <section>
+                <h3>Quotation History</h3>
+
+                <div class="table-container">
+                    <table class="quotation-table">
+                        <thead>
+                            <tr>
+                                <th>Reference</th>
+                                <th>Event Type</th>
+                                <th>Event Date</th>
+                                <th>Venue</th>
+                                <th>Status</th>
+                                <th>Estimated Amount</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="customerQuotationHistory">
+                            <tr>
+                                <td colspan="6">Loading quotation history...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="JS/admin.js"></script>
+
+</body>
+
+</html>

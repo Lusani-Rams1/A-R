@@ -2,6 +2,21 @@ $kind: http-request
 method: POST
 url: '{{base_url}}/api/quotations'
 order: 4000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status code is 201', function () {
+        pm.response.to.have.status(201);
+      });
+      pm.test('Response time is under 3000ms', function () {
+        pm.expect(pm.response.responseTime).to.be.below(3000);
+      });
+      pm.test('Quotation reference returned', function () {
+        const json = pm.response.json();
+        pm.expect(json.status).to.eql('success');
+        pm.expect(json.quotationReference).to.be.a('string').and.not.empty;
+      });
 headers:
   Content-Type: application/json
 body:

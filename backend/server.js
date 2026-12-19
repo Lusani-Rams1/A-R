@@ -7,6 +7,9 @@ const db = require("./config/db");
 const servicesRoutes = require("./routes/services");
 const quotationsRoutes = require("./routes/quotations");
 const adminAuthRoutes = require("./routes/adminAuth");
+const verifyAdmin = require("./middleware/verifyAdmin");
+const adminQuotationsRoutes = require("./routes/adminQuotations");
+const adminFollowUpsRoutes = require("./routes/adminFollowUps");
 
 const app = express();
 
@@ -18,6 +21,20 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/api/services", servicesRoutes);
 app.use("/api/quotations", quotationsRoutes);
 app.use("/api/admin/auth", adminAuthRoutes);
+app.use("/api/admin/quotations", adminQuotationsRoutes);
+app.use("/api/admin/follow-ups", adminFollowUpsRoutes);
+
+app.get("/api/admin/test", verifyAdmin, (req, res) => {
+    res.status(200).json({
+        status: "success",
+        message: "Administrator access verified!",
+        admin: {
+            id: req.admin.admin_id,
+            name: req.admin.full_name,
+            email: req.admin.email
+        }
+    });
+});
 
 // API welcome route
 app.get("/", (req, res) => {

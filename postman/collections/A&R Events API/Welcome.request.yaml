@@ -2,3 +2,18 @@ $kind: http-request
 method: GET
 url: '{{base_url}}/'
 order: 1000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status code is 200', function () {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Response time is under 1000ms', function () {
+        pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+      pm.test('Welcome message returned', function () {
+        const json = pm.response.json();
+        pm.expect(json.status).to.eql('success');
+        pm.expect(json.message).to.include('A&R Events API');
+      });

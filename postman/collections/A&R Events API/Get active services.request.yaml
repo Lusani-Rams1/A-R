@@ -2,3 +2,24 @@ $kind: http-request
 method: GET
 url: '{{base_url}}/api/services'
 order: 3000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status code is 200', function () {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Response time is under 2000ms', function () {
+        pm.expect(pm.response.responseTime).to.be.below(2000);
+      });
+      pm.test('Services list has expected shape', function () {
+        const json = pm.response.json();
+        pm.expect(json.status).to.eql('success');
+        pm.expect(json.services).to.be.an('array');
+        pm.expect(json.total).to.eql(json.services.length);
+        json.services.forEach(function (s) {
+          pm.expect(s).to.have.property('service_id');
+          pm.expect(s).to.have.property('service_name');
+          pm.expect(s).to.have.property('description');
+        });
+      });

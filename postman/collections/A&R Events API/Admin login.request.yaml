@@ -15,6 +15,20 @@ scripts:
   - type: afterResponse
     language: text/javascript
     code: |-
+      pm.test('Status code is 200', function () {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Response time is under 2000ms', function () {
+        pm.expect(pm.response.responseTime).to.be.below(2000);
+      });
+      pm.test('Login returns token and admin details', function () {
+        const json = pm.response.json();
+        pm.expect(json.status).to.eql('success');
+        pm.expect(json.token).to.be.a('string').and.not.empty;
+        pm.expect(json.admin).to.have.property('adminId');
+        pm.expect(json.admin).to.have.property('email');
+        pm.expect(json.admin).to.have.property('role');
+      });
       if (pm.response.code === 200) {
-        pm.collectionVariables.set('admin_token', pm.response.json().token);
+        pm.environment.set('admin_token', pm.response.json().token);
       }
