@@ -1,12 +1,599 @@
+
 <!DOCTYPE html>
-<html lang='en'>
+<html lang="en">
 <head>
-    <meta charset='utf-8'>
-    <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <title>Page Title</title>
-    <link rel='stylesheet' href='CSS/main.css'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore A&R Events packages and find event arrangements suited to your celebration.">
+
+    <meta name="theme-color" content="#802D48">
+
+    <title>Our Packages | A&R Events</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="CSS/main.css">
+    <link rel="stylesheet" href="CSS/responsive.css">
+    <link rel="stylesheet" href="CSS/packages.css">
 </head>
+
 <body>
-    
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <nav class="navbar container" aria-label="Main navigation">
+
+            <a href="index.html" class="brand">
+                <img
+                    src="assets/branding/logo.png"
+                    alt="A&R Events Logo"
+                    class="brand-logo"
+                >
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="navMenu"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-menu" id="navMenu">
+
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About Us</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="packages.html" class="nav-link active">Packages</a>
+                <a href="gallery.html" class="nav-link">Gallery</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+
+                <a href="quotation.html" class="nav-cta">
+                    Request a Quote
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="packages-page">
+
+        <!-- HERO SECTION -->
+        <section class="packages-hero">
+
+            <div class="packages-hero-overlay"></div>
+
+            <div class="container packages-hero-content">
+
+                <span class="packages-eyebrow">
+                    THOUGHTFULLY PLANNED EXPERIENCES
+                </span>
+
+                <h1>
+                    Packages for
+                    <span>every occasion.</span>
+                </h1>
+
+                <p>
+                    Discover event package options designed to bring
+                    your ideas together. Whether your celebration is
+                    intimate or grand, we'll help you explore an
+                    arrangement that suits your vision.
+                </p>
+
+                <div class="packages-hero-actions">
+
+                    <a href="#package-options" class="btn btn-primary">
+                        Explore Packages
+                    </a>
+
+                    <a href="quotation.html" class="btn btn-outline">
+                        Request a Quote
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="packages-hero-bottom">
+                <span>CELEBRATE • CONNECT • CREATE</span>
+                <span>OUR PACKAGES</span>
+            </div>
+
+        </section>
+
+
+        <!-- INTRODUCTION -->
+        <section class="packages-intro-section">
+
+            <div class="container packages-intro-content">
+
+                <span class="section-eyebrow">
+                    FIND YOUR PERFECT ARRANGEMENT
+                </span>
+
+                <h2>
+                    Every celebration
+                    <span>deserves something special.</span>
+                </h2>
+
+                <p>
+                    Every occasion is different. That's why our
+                    package options provide a starting point for
+                    exploring the services and arrangements that
+                    could bring your event together.
+                </p>
+
+                <p>
+                    From event styling and catering to equipment
+                    hire and hospitality, we can discuss the
+                    combination that works for your requirements.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PACKAGE OPTIONS -->
+        <section class="package-options-section" id="package-options">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-eyebrow">
+                        EXPLORE YOUR OPTIONS
+                    </span>
+
+                    <h2>
+                        Choose your
+                        <span>celebration style.</span>
+                    </h2>
+
+                    <p>
+                        Explore our package concepts and enquire
+                        about an arrangement suited to your event.
+                    </p>
+
+                </div>
+
+
+                <div class="package-grid">
+
+                    <!-- PACKAGE 01 -->
+                    <article class="package-card">
+
+                        <div class="package-image package-image-essential">
+
+                            <span class="package-number">01</span>
+
+                            <span class="package-image-label">
+                                SIMPLE & INTIMATE
+                            </span>
+
+                        </div>
+
+                        <div class="package-content">
+
+                            <span class="package-category">
+                                THE ESSENTIAL COLLECTION
+                            </span>
+
+                            <h3>Essential Celebration</h3>
+
+                            <p class="package-description">
+                                A starting point for smaller
+                                celebrations where thoughtful
+                                details make all the difference.
+                            </p>
+
+                            <div class="package-divider"></div>
+
+                            <h4>Possible inclusions</h4>
+
+                            <ul>
+                                <li>Basic event styling arrangements</li>
+                                <li>Selected decoration elements</li>
+                                <li>Optional catering arrangements</li>
+                                <li>Event setup discussions</li>
+                            </ul>
+
+                            <p class="package-note">
+                                Final inclusions depend on your
+                                event requirements.
+                            </p>
+
+                            <a href="quotation.html" class="package-link">
+                                Enquire About This Package
+                                <span>&rarr;</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PACKAGE 02 -->
+                    <article class="package-card package-featured">
+
+                        <div class="package-featured-label">
+                            POPULAR CHOICE
+                        </div>
+
+                        <div class="package-image package-image-signature">
+
+                            <span class="package-number">02</span>
+
+                            <span class="package-image-label">
+                                ELEVATED CELEBRATIONS
+                            </span>
+
+                        </div>
+
+                        <div class="package-content">
+
+                            <span class="package-category">
+                                THE SIGNATURE COLLECTION
+                            </span>
+
+                            <h3>Signature Event</h3>
+
+                            <p class="package-description">
+                                A more complete event arrangement
+                                bringing together selected services
+                                for a coordinated celebration.
+                            </p>
+
+                            <div class="package-divider"></div>
+
+                            <h4>Possible inclusions</h4>
+
+                            <ul>
+                                <li>Event decoration and styling</li>
+                                <li>Selected catering arrangements</li>
+                                <li>Stage or backdrop options</li>
+                                <li>Balloon decoration options</li>
+                                <li>Event setup coordination</li>
+                            </ul>
+
+                            <p class="package-note">
+                                Services can be adjusted to suit
+                                your occasion.
+                            </p>
+
+                            <a href="quotation.html" class="package-link">
+                                Enquire About This Package
+                                <span>&rarr;</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PACKAGE 03 -->
+                    <article class="package-card">
+
+                        <div class="package-image package-image-bespoke">
+
+                            <span class="package-number">03</span>
+
+                            <span class="package-image-label">
+                                PERSONALISED EXPERIENCES
+                            </span>
+
+                        </div>
+
+                        <div class="package-content">
+
+                            <span class="package-category">
+                                THE BESPOKE COLLECTION
+                            </span>
+
+                            <h3>Bespoke Experience</h3>
+
+                            <p class="package-description">
+                                A personalised arrangement built
+                                around your event concept, preferred
+                                services and individual requirements.
+                            </p>
+
+                            <div class="package-divider"></div>
+
+                            <h4>Possible inclusions</h4>
+
+                            <ul>
+                                <li>Custom event styling concepts</li>
+                                <li>Tailored catering arrangements</li>
+                                <li>Equipment hire options</li>
+                                <li>Hospitality and bar arrangements</li>
+                                <li>Combined event services</li>
+                            </ul>
+
+                            <p class="package-note">
+                                Discuss your ideas with us to
+                                explore the possibilities.
+                            </p>
+
+                            <a href="quotation.html" class="package-link">
+                                Enquire About This Package
+                                <span>&rarr;</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOM PACKAGE SECTION -->
+        <section class="packages-custom-section">
+
+            <div class="container packages-custom-content">
+
+                <span class="section-eyebrow">
+                    SOMETHING DIFFERENT IN MIND?
+                </span>
+
+                <h2>
+                    Your event.
+                    <span>Your own combination.</span>
+                </h2>
+
+                <p>
+                    You don't have to choose everything from one
+                    package. Tell us what you're planning and we
+                    can discuss combining different services to
+                    suit your occasion.
+                </p>
+
+                <a href="quotation.html" class="btn btn-light">
+                    Build Your Event Enquiry
+                    <span>&rarr;</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOW PRICING WORKS -->
+        <section class="package-information-section">
+
+            <div class="container package-information-content">
+
+                <div class="package-information-heading">
+
+                    <span class="section-eyebrow">
+                        YOUR QUOTATION
+                    </span>
+
+                    <h2>
+                        Packages shaped
+                        <span>around your event.</span>
+                    </h2>
+
+                </div>
+
+                <div class="package-information-grid">
+
+                    <article class="package-information-card">
+
+                        <span class="information-number">01</span>
+
+                        <h3>Tell Us About Your Event</h3>
+
+                        <p>
+                            Share your event type, date, location
+                            and estimated number of guests.
+                        </p>
+
+                    </article>
+
+
+                    <article class="package-information-card">
+
+                        <span class="information-number">02</span>
+
+                        <h3>Select Your Services</h3>
+
+                        <p>
+                            Let us know which services or package
+                            options interest you.
+                        </p>
+
+                    </article>
+
+
+                    <article class="package-information-card">
+
+                        <span class="information-number">03</span>
+
+                        <h3>Receive Your Quote</h3>
+
+                        <p>
+                            We'll use your event requirements to
+                            prepare a quotation for consideration.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <p class="package-disclaimer">
+                    Package descriptions are indicative. Final
+                    availability, inclusions and pricing will be
+                    confirmed through your quotation.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINAL CTA -->
+        <section class="packages-final-cta">
+
+            <div class="container packages-final-content">
+
+                <span class="packages-eyebrow">
+                    LET'S CREATE SOMETHING MEMORABLE
+                </span>
+
+                <h2>
+                    Ready to plan
+                    <span>your celebration?</span>
+                </h2>
+
+                <p>
+                    Start with an enquiry and let us explore
+                    the possibilities for your event.
+                </p>
+
+                <a href="quotation.html" class="btn btn-light">
+                    Request Your Quote
+                    <span>&rarr;</span>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+
+                    <a href="index.html" class="footer-logo">
+                        <img
+                            src="assets/branding/logo.png"
+                            alt="A&R Events Logo"
+                        >
+                    </a>
+
+                    <p>
+                        Bringing your celebrations to life through
+                        event decoration, catering and hospitality.
+                        Let's create moments worth remembering.
+                    </p>
+
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Facebook">Facebook</a>
+                        <a href="#" aria-label="Instagram">Instagram</a>
+                        <a href="#" aria-label="TikTok">TikTok</a>
+                        <a href="#" aria-label="WhatsApp">WhatsApp</a>
+                    </div>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h4>Quick Links</h4>
+
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="packages.html">Packages</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h4>Our Services</h4>
+
+                    <ul>
+                        <li><a href="services.html">Event Decoration</a></li>
+                        <li><a href="services.html">Catering</a></li>
+                        <li><a href="services.html">Balloon Decorations</a></li>
+                        <li><a href="services.html">Stage & Backdrops</a></li>
+                        <li><a href="services.html">Spit Braai</a></li>
+                        <li><a href="services.html">Equipment Hire</a></li>
+                    </ul>
+
+                </div>
+
+
+                <div class="footer-column footer-contact">
+
+                    <h4>Get In Touch</h4>
+
+                    <p>
+                        Have an event in mind? We'd love to
+                        hear from you.
+                    </p>
+
+                    <a href="quotation.html" class="footer-contact-link">
+                        Request a Quote &rarr;
+                    </a>
+
+                    <a href="contact.html" class="footer-contact-link">
+                        Contact A&R Events &rarr;
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    &copy; <span id="currentYear"></span>
+                    A&R Events. All Rights Reserved.
+                </p>
+
+                <div class="footer-bottom-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms & Conditions</a>
+                </div>
+
+                <p class="footer-credit">
+                    Designed with care.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="JS/main.js"></script>
+
 </body>
 </html>

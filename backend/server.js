@@ -10,6 +10,7 @@ const adminAuthRoutes = require("./routes/adminAuth");
 const verifyAdmin = require("./middleware/verifyAdmin");
 const adminQuotationsRoutes = require("./routes/adminQuotations");
 const adminFollowUpsRoutes = require("./routes/adminFollowUps");
+const adminFollowUps = require("./routes/adminFollowUpActivity");
 
 const app = express();
 
@@ -23,6 +24,7 @@ app.use("/api/quotations", quotationsRoutes);
 app.use("/api/admin/auth", adminAuthRoutes);
 app.use("/api/admin/quotations", adminQuotationsRoutes);
 app.use("/api/admin/follow-ups", adminFollowUpsRoutes);
+app.use("/api/admin/follow-up-activity", adminFollowUps);
 
 app.get("/api/admin/test", verifyAdmin, (req, res) => {
     res.status(200).json({

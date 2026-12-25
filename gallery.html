@@ -1,12 +1,421 @@
 <!DOCTYPE html>
-<html lang='en'>
+<html lang="en">
+
 <head>
-    <meta charset='utf-8'>
-    <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <title>Page Title</title>
-    <link rel='stylesheet' href='CSS/main.css'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Explore the A&R Events gallery and discover our event styling, catering, decorations and celebrations.">
+
+    <title>Our Gallery | A&R Events</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="CSS/main.css">
+    <link rel="stylesheet" href="CSS/responsive.css">
+    <link rel="stylesheet" href="CSS/gallery.css">
 </head>
+
 <body>
-    
+
+    <!-- ==========================================
+         NAVIGATION
+    =========================================== -->
+
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <nav class="navbar container" aria-label="Main navigation">
+
+            <!-- Brand -->
+            <a href="index.html" class="brand">
+                <img src="assets/branding/logo.png" alt="A&R Events Logo" class="brand-logo">
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false"
+                aria-controls="navMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- Navigation Links -->
+            <div class="nav-menu" id="navMenu">
+
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About Us</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="packages.html" class="nav-link">Packages</a>
+                <a href="gallery.html" class="nav-link active">Gallery</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+
+                <a href="quotation.html" class="nav-cta">
+                    Request a Quote
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ==========================================
+         GALLERY HERO
+    =========================================== -->
+
+    <section class="gallery-hero">
+
+        <div class="gallery-hero-overlay"></div>
+
+        <div class="gallery-hero-content">
+
+            <span class="gallery-eyebrow">OUR WORK & INSPIRATION</span>
+
+            <h1>Moments Worth <span>Remembering.</span></h1>
+
+            <p>
+                Every celebration tells a story. Explore moments, details
+                and event inspiration that reflect the possibilities of
+                creating something special with A&R Events.
+            </p>
+
+            <a href="#event-gallery" class="gallery-hero-btn">
+                Explore Our Gallery
+            </a>
+
+        </div>
+
+        <div class="gallery-hero-bottom">
+            <span>CREATING MOMENTS THAT MATTER</span>
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         GALLERY INTRODUCTION
+    =========================================== -->
+
+    <section class="gallery-intro-section">
+
+        <div class="gallery-intro-content">
+
+            <span class="section-eyebrow">A CLOSER LOOK</span>
+
+            <h2>Inspired by the <span>Details.</span></h2>
+
+            <p>
+                From beautiful event settings to carefully considered
+                details, our gallery brings together inspiration for
+                different occasions and celebrations.
+            </p>
+
+            <p>
+                Browse through the different categories and imagine
+                what we could create for your next event.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         EVENT GALLERY
+    =========================================== -->
+
+    <section class="event-gallery-section" id="event-gallery">
+
+        <div class="gallery-section-heading">
+
+            <span class="section-eyebrow">THE COLLECTION</span>
+
+            <h2>Explore Our <span>Gallery.</span></h2>
+
+            <p>
+                Discover different event styles, beautiful setups
+                and details that bring celebrations to life.
+            </p>
+
+        </div>
+
+
+        <!-- Event Decoration -->
+
+        <div class="gallery-category">
+
+            <div class="gallery-category-heading">
+                <h3>Event Decoration</h3>
+                <p>Beautiful settings and thoughtful event styling.</p>
+            </div>
+
+            <div class="gallery-grid">
+
+                <div class="gallery-item">
+                    <img src="assets/images/gallery-decoration-1.jpg" alt="Elegant event decoration">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="assets/images/gallery-decoration-2.jpg" alt="Styled event table decoration">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="assets/images/gallery-decoration-3.jpg" alt="Beautiful celebration venue">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Catering -->
+
+        <div class="gallery-category">
+
+            <div class="gallery-category-heading">
+                <h3>Catering & Dining</h3>
+                <p>Food presentation and dining experiences.</p>
+            </div>
+
+            <div class="gallery-grid">
+
+                <div class="gallery-item">
+                    <img src="assets/images/gallery-catering-1.jpg" alt="Event catering presentation">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="assets/images/gallery-catering-2.jpg" alt="Beautifully presented event food">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="assets/images/gallery-catering-3.jpg" alt="Event dining arrangement">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Special Celebrations -->
+
+        <div class="gallery-category">
+
+            <div class="gallery-category-heading">
+                <h3>Special Celebrations</h3>
+                <p>Memorable moments created for special occasions.</p>
+            </div>
+
+            <div class="gallery-grid">
+
+                <div class="gallery-item">
+                    <img src="assets/images/gallery-celebration-1.jpg" alt="Special celebration setup">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="assets/images/gallery-celebration-2.jpg" alt="Celebration event styling">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="assets/images/gallery-celebration-3.jpg" alt="Special occasion decoration">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Event Details -->
+
+        <div class="gallery-category">
+
+            <div class="gallery-category-heading">
+                <h3>The Finishing Touches</h3>
+                <p>The small details that complete an event experience.</p>
+            </div>
+
+            <div class="gallery-grid">
+
+                <div class="gallery-item">
+                    <img src="assets/images/gallery-details-1.jpg" alt="Event table details">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="assets/images/gallery-details-2.jpg" alt="Decorative event details">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="assets/images/gallery-details-3.jpg" alt="Event styling details">
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         GALLERY CTA
+    =========================================== -->
+
+    <section class="gallery-cta-section">
+
+        <div class="gallery-cta-overlay"></div>
+
+        <div class="gallery-cta-content">
+
+            <span class="section-eyebrow">LET'S CREATE SOMETHING SPECIAL</span>
+
+            <h2>Your Next Celebration Starts <span>Here.</span></h2>
+
+            <p>
+                Have an event in mind? Let's work together to bring
+                your ideas to life.
+            </p>
+
+            <div class="gallery-cta-actions">
+
+                <a href="quotation.html" class="gallery-cta-primary">
+                    Request a Quote
+                </a>
+
+                <a href="contact.html" class="gallery-cta-secondary">
+                    Contact Us
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+                <!-- Brand -->
+                <div class="footer-brand">
+
+                    <a href="index.html" class="footer-logo">
+                        <img src="assets/branding/logo.png" alt="A&R Events Logo">
+                    </a>
+
+                    <p>
+                        Bringing your celebrations to life through
+                        event decoration, catering and hospitality.
+                        Let's create moments worth remembering.
+                    </p>
+
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Facebook">Facebook</a>
+                        <a href="#" aria-label="Instagram">Instagram</a>
+                        <a href="#" aria-label="TikTok">TikTok</a>
+                        <a href="#" aria-label="WhatsApp">WhatsApp</a>
+                    </div>
+
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-column">
+
+                    <h4>Quick Links</h4>
+
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="packages.html">Packages</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+
+                </div>
+
+                <!-- Services -->
+                <div class="footer-column">
+
+                    <h4>Our Services</h4>
+
+                    <ul>
+                        <li><a href="services.html">Event Decoration</a></li>
+                        <li><a href="services.html">Catering</a></li>
+                        <li><a href="services.html">Balloon Decorations</a></li>
+                        <li><a href="services.html">Stage & Backdrops</a></li>
+                        <li><a href="services.html">Spit Braai</a></li>
+                        <li><a href="services.html">Equipment Hire</a></li>
+                    </ul>
+
+                </div>
+
+                <!-- Contact -->
+                <div class="footer-column footer-contact">
+
+                    <h4>Get In Touch</h4>
+
+                    <p>
+                        Have an event in mind? We'd love to
+                        hear from you.
+                    </p>
+
+                    <a href="quotation.html" class="footer-contact-link">
+                        Request a Quote &rarr;
+                    </a>
+
+                    <a href="contact.html" class="footer-contact-link">
+                        Contact A&R Events &rarr;
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+
+                <p>
+                    &copy; <span id="currentYear"></span>
+                    A&R Events. All Rights Reserved.
+                </p>
+
+                <div class="footer-bottom-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms & Conditions</a>
+                </div>
+
+                <p class="footer-credit">
+                    Designed with care.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="JS/main.js"></script>
+
 </body>
+
 </html>

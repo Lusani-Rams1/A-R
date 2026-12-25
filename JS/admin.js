@@ -136,6 +136,7 @@ let allQuotations = [];
 let currentQuotationId = null;
 let allActivities = [];
 let allCustomers = [];
+let allFollowUpActivities = [];
 
 const quotationTableBody =
     document.getElementById("quotationTableBody");
@@ -172,6 +173,9 @@ const customersTableBody =
 
 const customerSearch =
     document.getElementById("customerSearch");
+
+const followUpActivityTableBody =
+    document.getElementById("followUpActivityTableBody");
 
 // CUSTOMER PROFILE ELEMENTS
 
@@ -679,6 +683,11 @@ if (updateStatusButton) {
 // ACTIVITY HISTORY
 // ============================================
 
+
+// ============================================
+// LOAD QUOTATION ACTIVITY HISTORY
+// ============================================
+
 async function loadActivityHistory() {
 
     if (!activityTableBody) return;
@@ -715,6 +724,52 @@ async function loadActivityHistory() {
             <tr>
                 <td colspan="7">
                     Unable to load activity history.
+                </td>
+            </tr>
+        `;
+    }
+}
+
+// ============================================
+// LOAD FOLLOW-UP ACTIVITY HISTORY
+// ============================================
+
+async function loadFollowUpActivityHistory() {
+
+    if (!followUpActivityTableBody) return;
+
+    const token = localStorage.getItem("adminToken");
+
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/admin/follow-up-activity`,
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Unable to load follow-up activity history."
+            );
+        }
+
+        allFollowUpActivities = data.activities || [];
+
+        displayFollowUpActivityHistory();
+
+    } catch (error) {
+        console.error("Follow-up activity history error:", error);
+
+        followUpActivityTableBody.innerHTML = `
+            <tr>
+                <td colspan="7">
+                    Unable to load follow-up activity history.
                 </td>
             </tr>
         `;
@@ -760,6 +815,98 @@ function displayActivityHistory() {
         `;
 
     }).join("");
+}
+
+function formatFollowUpActivityValue(value) {
+
+    if (!value) return "N/A";
+
+    try {
+        const parsed = JSON.parse(value);
+
+        if (typeof parsed === "object" && parsed !== null) {
+
+            return Object.entries(parsed)
+                .map(([key, val]) => {
+
+                    const label = key
+                        .replace(/_/g, " ")
+                        .replace(/\b\w/g, char => char.toUpperCase());
+
+                    let formattedValue = val;
+
+                    if (key === "follow_up_date" && val) {
+                        formattedValue = new Date(val).toLocaleString("en-ZA");
+                    }
+
+                    return `${label}: ${formattedValue ?? "N/A"}`;
+
+                })
+                .join(" | ");
+        }
+
+    } catch (error) {
+        // Value is ordinary text, not JSON.
+    }
+
+    if (value.includes("T") || value.includes(":")) {
+        const date = new Date(value);
+
+        if (!isNaN(date.getTime())) {
+            return date.toLocaleString("en-ZA");
+        }
+    }
+
+    return String(value);
+}
+
+function displayFollowUpActivityHistory() {
+
+    if (!followUpActivityTableBody) return;
+
+    if (allFollowUpActivities.length === 0) {
+        followUpActivityTableBody.innerHTML = `
+            <tr>
+                <td colspan="7">No follow-up activity recorded yet.</td>
+            </tr>
+        `;
+        return;
+    }
+    console.log("Follow-up activity data:", allFollowUpActivities);
+
+    followUpActivityTableBody.innerHTML =
+        allFollowUpActivities.map(activity => {
+            const date = activity.created_at
+                ? new Date(activity.created_at).toLocaleString("en-ZA")
+                : "Not available";
+
+            let actionLabel = activity.action_type || "Activity";
+
+            if (activity.action_type === "Deleted") {
+                actionLabel = "Follow-up Deleted";
+            } else if (activity.action_type === "Created") {
+                actionLabel = "Follow-up Created";
+            } else if (activity.action_type === "Status Updated") {
+                actionLabel = "Status Updated";
+            } else if (activity.action_type === "Rescheduled") {
+                actionLabel = "Follow-up Rescheduled";
+            } else if (activity.action_type === "Note Updated") {
+                actionLabel = "Note Updated";
+            }
+
+            return `
+                <tr>
+                    <td>${escapeHTML(activity.quotation_reference || "Unavailable")}</td>
+                    <td>${escapeHTML(activity.customer_name || "Unavailable")}</td>
+                    <td>${escapeHTML(actionLabel)}</td>
+                    <td>${escapeHTML(formatFollowUpActivityValue(activity.old_value))}</td>
+                    <td>${escapeHTML(formatFollowUpActivityValue(activity.new_value))}</td>
+                    <td>${escapeHTML(activity.admin_name || "N/A")}</td>
+                    <td>${escapeHTML(date)}</td>
+                </tr>
+            `;
+
+        }).join("");
 }
 
 // ============================================
@@ -1580,7 +1727,7 @@ async function loadCustomerProfile(customerId) {
 
                 const estimatedAmount =
                     quotation.estimated_amount !== null &&
-                    quotation.estimated_amount !== undefined
+                        quotation.estimated_amount !== undefined
                         ? `R ${Number(
                             quotation.estimated_amount
                         ).toLocaleString("en-ZA", {
@@ -1593,8 +1740,8 @@ async function loadCustomerProfile(customerId) {
                     <tr>
                         <td>
                             ${escapeHTML(
-                                quotation.quotation_reference || "N/A"
-                            )}
+                    quotation.quotation_reference || "N/A"
+                )}
                         </td>
 
                         <td>
@@ -1605,10 +1752,10 @@ async function loadCustomerProfile(customerId) {
 
                         <td>
                             ${escapeHTML(
-                                quotation.event_venue ||
-                                quotation.event_location ||
-                                "N/A"
-                            )}
+                    quotation.event_venue ||
+                    quotation.event_location ||
+                    "N/A"
+                )}
                         </td>
 
                         <td>
@@ -1724,6 +1871,827 @@ if (customerSearch) {
 }
 
 // ============================================
+// A&R EVENTS - FOLLOW-UP MANAGEMENT
+// ============================================
+
+let allFollowUps = [];
+
+const followUpTableBody = document.getElementById("followUpTableBody");
+const followUpSearch = document.getElementById("followUpSearch");
+const followUpStatusFilter = document.getElementById("followUpStatusFilter");
+
+// ============================================
+// LOAD QUOTATIONS FOR FOLLOW-UP DROPDOWN
+// ============================================
+
+async function loadFollowUpQuotations() {
+    const quotationSelect = document.getElementById(
+        "followUpQuotationId"
+    );
+
+    if (!quotationSelect) return;
+
+    const token = localStorage.getItem("adminToken");
+
+    if (!token) {
+        quotationSelect.innerHTML = `
+            <option value="">Administrator login required</option>
+        `;
+        return;
+    }
+
+    try {
+        quotationSelect.innerHTML = `
+            <option value="">Loading quotations...</option>
+        `;
+
+        const response = await fetch(
+            `${API_BASE_URL}/admin/quotations`,
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.status !== "success") {
+            throw new Error(
+                data.message || "Unable to load quotations."
+            );
+        }
+
+        const quotations = Array.isArray(data.quotations)
+            ? data.quotations
+            : [];
+
+        if (quotations.length === 0) {
+            quotationSelect.innerHTML = `
+                <option value="">No quotations available</option>
+            `;
+            return;
+        }
+
+        quotationSelect.innerHTML = `
+            <option value="">Select a quotation</option>
+            ${quotations.map(quotation => `
+                <option value="${Number(quotation.quotation_id)}">
+                    ${escapeHTML(quotation.quotation_reference)}
+                    — ${escapeHTML(quotation.full_name)}
+                    — ${escapeHTML(quotation.event_type)}
+                </option>
+            `).join("")}
+        `;
+
+    } catch (error) {
+        console.error("Quotation dropdown error:", error);
+
+        quotationSelect.innerHTML = `
+            <option value="">Failed to load quotations</option>
+        `;
+    }
+}
+
+// ============================================
+// LOAD FOLLOW-UPS
+// ============================================
+
+async function loadFollowUps() {
+    if (!followUpTableBody) return;
+    await loadFollowUpQuotations();
+
+    const token = localStorage.getItem("adminToken");
+
+    if (!token) {
+        followUpTableBody.innerHTML = `
+            <tr>
+                <td colspan="8">Administrator login required.</td>
+            </tr>
+        `;
+        return;
+    }
+
+    try {
+        followUpTableBody.innerHTML = `
+            <tr>
+                <td colspan="8">Loading follow-ups...</td>
+            </tr>
+        `;
+
+        const response = await fetch(
+            `${API_BASE_URL}/admin/follow-ups`,
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.status !== "success") {
+            throw new Error(data.message || "Could not load follow-ups.");
+        }
+
+        allFollowUps = Array.isArray(data.followUps)
+            ? data.followUps
+            : [];
+
+        updateFollowUpStatistics();
+        displayFollowUps();
+        updateFollowUpNotifications();
+
+    } catch (error) {
+        console.error("Follow-up loading error:", error);
+
+        followUpTableBody.innerHTML = `
+            <tr>
+                <td colspan="8">
+                    Failed to load follow-ups. ${escapeHTML(error.message)}
+                </td>
+            </tr>
+        `;
+    }
+}
+
+// ============================================
+// UPDATE FOLLOW-UP STATISTICS
+// ============================================
+
+function updateFollowUpStatistics() {
+
+    const totalElement = document.getElementById("totalFollowUps");
+    const overdueElement = document.getElementById("overdueFollowUps");
+    const dueTodayElement = document.getElementById("dueTodayFollowUps");
+    const upcomingElement = document.getElementById("upcomingFollowUps");
+    const pendingElement = document.getElementById("pendingFollowUps");
+
+    const today = new Date();
+
+    today.setHours(0, 0, 0, 0);
+
+    const total = allFollowUps.length;
+
+    const overdue = allFollowUps.filter(followUp =>
+        Number(followUp.is_overdue) === 1
+    ).length;
+
+    const dueToday = allFollowUps.filter(followUp => {
+
+        if (followUp.response_status === "Completed") return false;
+
+        const date = new Date(followUp.follow_up_date);
+
+        if (Number.isNaN(date.getTime())) return false;
+
+        date.setHours(0, 0, 0, 0);
+
+        return date.getTime() === today.getTime();
+
+    }).length;
+
+    const upcoming = allFollowUps.filter(followUp => {
+
+        if (followUp.response_status === "Completed") return false;
+
+        const date = new Date(followUp.follow_up_date);
+
+        if (Number.isNaN(date.getTime())) return false;
+
+        date.setHours(0, 0, 0, 0);
+
+        return date.getTime() > today.getTime();
+
+    }).length;
+
+    const pending = allFollowUps.filter(followUp =>
+        followUp.response_status === "Pending"
+    ).length;
+
+    if (totalElement) totalElement.textContent = total;
+    if (overdueElement) overdueElement.textContent = overdue;
+    if (dueTodayElement) dueTodayElement.textContent = dueToday;
+    if (upcomingElement) upcomingElement.textContent = upcoming;
+    if (pendingElement) pendingElement.textContent = pending;
+
+}
+
+// ============================================
+// FOLLOW-UP NOTIFICATION PANEL
+// ============================================
+
+function updateFollowUpNotifications() {
+
+    const notificationContainer = document.getElementById(
+        "followUpNotifications"
+    );
+
+    const alertCountElement = document.getElementById(
+        "followUpAlertCount"
+    );
+
+    if (!notificationContainer || !alertCountElement) return;
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const alerts = [];
+
+    allFollowUps.forEach(followUp => {
+
+        if (followUp.response_status === "Completed") return;
+
+        const followUpDate = new Date(followUp.follow_up_date);
+
+        if (Number.isNaN(followUpDate.getTime())) return;
+
+        const followUpDay = new Date(followUpDate);
+        followUpDay.setHours(0, 0, 0, 0);
+
+        let type = "";
+        let message = "";
+
+        if (Number(followUp.is_overdue) === 1) {
+
+            type = "overdue";
+            message = "This follow-up is overdue.";
+
+        } else if (followUpDay.getTime() === today.getTime()) {
+
+            type = "due-today";
+            message = "This follow-up is due today.";
+
+        } else if (followUpDay.getTime() > today.getTime()) {
+
+            type = "upcoming";
+            message = "Upcoming customer follow-up.";
+
+        } else {
+
+            return;
+
+        }
+
+        alerts.push({
+            type,
+            message,
+            customer: followUp.customer_name || "Unknown customer",
+            quotation: followUp.quotation_reference || "No reference",
+            date: followUp.follow_up_date,
+            id: followUp.follow_up_id
+        });
+
+    });
+
+    // Sort overdue first, then due today, then upcoming
+    const priority = {
+        overdue: 1,
+        "due-today": 2,
+        upcoming: 3
+    };
+
+    alerts.sort((a, b) => priority[a.type] - priority[b.type]);
+
+    alertCountElement.textContent =
+        `${alerts.length} ${alerts.length === 1 ? "Alert" : "Alerts"}`;
+
+    if (alerts.length === 0) {
+
+        notificationContainer.innerHTML = `
+            <p class="notification-empty">
+                No follow-up alerts available.
+            </p>
+        `;
+
+        return;
+    }
+
+    notificationContainer.innerHTML = alerts.map(alert => {
+
+        return `
+            <div class="follow-up-notification ${alert.type}">
+
+                <div class="notification-icon">
+                    ${alert.type === "overdue"
+                ? "!"
+                : alert.type === "due-today"
+                    ? "!"
+                    : "i"
+            }
+                </div>
+
+                <div class="notification-content">
+
+                    <h4>${escapeHTML(alert.customer)}</h4>
+
+                    <p>${escapeHTML(alert.message)}</p>
+
+                    <small>
+                        ${escapeHTML(alert.quotation)}
+                        &bull;
+                        ${escapeHTML(formatFollowUpDate(alert.date))}
+                    </small>
+
+                </div>
+
+            </div>
+        `;
+
+    }).join("");
+
+}
+
+// ============================================
+// FORMAT FOLLOW-UP DATE
+// ============================================
+
+function formatFollowUpDate(dateValue) {
+    if (!dateValue) return "Not scheduled";
+
+    const date = new Date(dateValue);
+
+    if (Number.isNaN(date.getTime())) {
+        return "Invalid date";
+    }
+
+    return date.toLocaleString("en-ZA", {
+        dateStyle: "medium",
+        timeStyle: "short"
+    });
+}
+
+// ============================================
+// FOLLOW-UP STATUS CLASS
+// ============================================
+
+function getFollowUpStatusClass(status) {
+    const statusClasses = {
+        "Pending": "pending",
+        "Contacted": "contacted",
+        "Responded": "responded",
+        "No Response": "no-response",
+        "Completed": "completed"
+    };
+
+    return statusClasses[status] || "pending";
+}
+
+// ============================================
+// DISPLAY FOLLOW-UPS
+// ============================================
+
+function displayFollowUps() {
+    if (!followUpTableBody) return;
+
+    const searchTerm = followUpSearch
+        ? followUpSearch.value.trim().toLowerCase()
+        : "";
+
+    const selectedStatus = followUpStatusFilter
+        ? followUpStatusFilter.value
+        : "";
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const filteredFollowUps = allFollowUps.filter(item => {
+        const searchableText = [
+            item.quotation_reference,
+            item.customer_name,
+            item.email,
+            item.event_type,
+            item.follow_up_note
+        ].join(" ").toLowerCase();
+
+        return searchableText.includes(searchTerm) &&
+            (!selectedStatus || item.response_status === selectedStatus);
+    });
+
+    if (filteredFollowUps.length === 0) {
+        followUpTableBody.innerHTML = `
+            <tr>
+                <td colspan="8">No follow-ups found.</td>
+            </tr>
+        `;
+        return;
+    }
+
+    followUpTableBody.innerHTML = filteredFollowUps.map(item => {
+        const status = item.response_status || "Pending";
+        const date = new Date(item.follow_up_date);
+
+        let dateBadge = "";
+        let rowClass = "";
+
+        if (status !== "Completed" && !Number.isNaN(date.getTime())) {
+            const followUpDay = new Date(date);
+            followUpDay.setHours(0, 0, 0, 0);
+
+            if (Number(item.is_overdue) === 1) {
+                dateBadge = `<span class="follow-up-status overdue">Overdue</span>`;
+                rowClass = "overdue-row";
+            } else if (followUpDay.getTime() === today.getTime()) {
+                dateBadge = `<span class="follow-up-status due-today">Due Today</span>`;
+                rowClass = "due-today-row";
+            } else if (followUpDay.getTime() > today.getTime()) {
+                dateBadge = `<span class="follow-up-status upcoming">Upcoming</span>`;
+            }
+        }
+
+        return `
+            <tr class="${rowClass}">
+                <td>
+                    ${escapeHTML(item.quotation_reference || item.quotation_id)}
+                </td>
+
+                <td>
+                    ${escapeHTML(item.customer_name || "Unknown")}
+                </td>
+
+                <td>
+                    ${escapeHTML(item.event_type || "Not specified")}
+                </td>
+
+                <td>
+                    ${escapeHTML(formatFollowUpDate(item.follow_up_date))}
+                    ${dateBadge}
+                </td>
+
+                <td>
+                    <textarea
+                        class="follow-up-note-input"
+                        data-id="${escapeHTML(item.follow_up_id)}"
+                        rows="2"
+                        placeholder="Enter follow-up note..."
+                    >${escapeHTML(item.follow_up_note || "")}</textarea>
+                </td>
+
+                <td>
+                    <span class="follow-up-status ${getFollowUpStatusClass(status)}">
+                        ${escapeHTML(status)}
+                    </span>
+
+                    <select
+                        class="follow-up-status-select"
+                        data-id="${escapeHTML(item.follow_up_id)}"
+                    >
+                        <option value="Pending" ${status === "Pending" ? "selected" : ""}>Pending</option>
+                        <option value="Contacted" ${status === "Contacted" ? "selected" : ""}>Contacted</option>
+                        <option value="Responded" ${status === "Responded" ? "selected" : ""}>Responded</option>
+                        <option value="No Response" ${status === "No Response" ? "selected" : ""}>No Response</option>
+                        <option value="Completed" ${status === "Completed" ? "selected" : ""}>Completed</option>
+                    </select>
+                </td>
+
+                <td>
+                    ${escapeHTML(item.admin_name || "Administrator")}
+                </td>
+
+                <td>
+                    <div class="follow-up-actions">
+                        <button
+                            type="button"
+                            class="follow-up-view-btn"
+                            data-action="update-status"
+                            data-id="${escapeHTML(item.follow_up_id)}"
+                        >
+                            Update
+                        </button>
+
+                        <button
+                            type="button"
+                            class="follow-up-reschedule-btn"
+                            data-action="reschedule"
+                            data-id="${escapeHTML(item.follow_up_id)}"
+                        >
+                            Reschedule
+                        </button>
+
+                        <button
+                            type="button"
+                            class="follow-up-delete-btn"
+                            data-action="delete"
+                            data-id="${escapeHTML(item.follow_up_id)}"
+                        >
+                            Delete
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `;
+    }).join("");
+}
+
+// ============================================
+// UPDATE FOLLOW-UP STATUS
+// ============================================
+
+async function updateFollowUpStatus(followUpId, responseStatus, followUpNote) {
+    const token = localStorage.getItem("adminToken");
+
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/admin/follow-ups/${followUpId}/status`,
+            {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    responseStatus,
+                    followUpNote
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.status !== "success") {
+            throw new Error(data.message || "Could not update follow-up.");
+        }
+
+        alert(data.message || "Follow-up updated successfully.");
+
+        await loadFollowUps();
+
+    } catch (error) {
+        console.error("Follow-up update error:", error);
+        alert(error.message);
+    }
+}
+
+// ============================================
+// RESCHEDULE FOLLOW-UP
+// ============================================
+
+async function rescheduleFollowUp(followUpId) {
+    const token = localStorage.getItem("adminToken");
+
+    const existingFollowUp = allFollowUps.find(
+        item => String(item.follow_up_id) === String(followUpId)
+    );
+
+    const currentDate = existingFollowUp?.follow_up_date
+        ? new Date(existingFollowUp.follow_up_date)
+        : new Date();
+
+    const defaultDate = Number.isNaN(currentDate.getTime())
+        ? ""
+        : new Date(
+            currentDate.getTime() -
+            currentDate.getTimezoneOffset() * 60000
+        ).toISOString().slice(0, 16);
+
+    const newDate = prompt(
+        "Enter the new follow-up date and time (YYYY-MM-DDTHH:mm):",
+        defaultDate
+    );
+
+    if (!newDate) return;
+
+    const parsedDate = new Date(newDate);
+
+    if (Number.isNaN(parsedDate.getTime())) {
+        alert("Please enter a valid date and time.");
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/admin/follow-ups/${followUpId}/reschedule`,
+            {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    followUpDate: newDate.replace("T", " ") + ":00"
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.status !== "success") {
+            throw new Error(data.message || "Could not reschedule follow-up.");
+        }
+
+        alert("Follow-up rescheduled successfully.");
+
+        await loadFollowUps();
+
+    } catch (error) {
+        console.error("Reschedule error:", error);
+        alert(error.message);
+    }
+}
+
+// ============================================
+// DELETE FOLLOW-UP
+// ============================================
+
+async function deleteFollowUp(followUpId) {
+    const token = localStorage.getItem("adminToken");
+
+    const confirmed = confirm(
+        "Are you sure you want to delete this follow-up?"
+    );
+
+    if (!confirmed) return;
+
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/admin/follow-ups/${followUpId}`,
+            {
+                method: "DELETE",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.status !== "success") {
+            throw new Error(data.message || "Could not delete follow-up.");
+        }
+
+        alert("Follow-up deleted successfully.");
+
+        await loadFollowUps();
+
+    } catch (error) {
+        console.error("Delete follow-up error:", error);
+        alert(error.message);
+    }
+}
+
+// ============================================
+// FOLLOW-UP TABLE ACTIONS
+// ============================================
+
+if (followUpTableBody) {
+    followUpTableBody.addEventListener("click", event => {
+        const button = event.target.closest("button[data-action]");
+
+        if (!button) return;
+
+        const followUpId = button.dataset.id;
+        const action = button.dataset.action;
+
+        if (action === "update-status") {
+            const statusSelect = followUpTableBody.querySelector(
+                `.follow-up-status-select[data-id="${followUpId}"]`
+            );
+
+            const noteInput = followUpTableBody.querySelector(
+                `.follow-up-note-input[data-id="${followUpId}"]`
+            );
+
+            if (!statusSelect || !noteInput) return;
+
+            updateFollowUpStatus(
+                followUpId,
+                statusSelect.value,
+                noteInput.value
+            );
+        }
+
+        if (action === "reschedule") {
+            rescheduleFollowUp(followUpId);
+        }
+
+        if (action === "delete") {
+            deleteFollowUp(followUpId);
+        }
+    });
+}
+
+// ============================================
+// CREATE / SCHEDULE FOLLOW-UP
+// ============================================
+
+const followUpForm = document.getElementById("followUpForm");
+
+if (followUpForm) {
+
+    followUpForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const token = localStorage.getItem("adminToken");
+
+        const quotationId = document.getElementById(
+            "followUpQuotationId"
+        ).value;
+
+        const followUpDate = document.getElementById(
+            "followUpDate"
+        ).value;
+
+        const followUpNote = document.getElementById(
+            "followUpNote"
+        ).value.trim();
+
+        const message = document.getElementById(
+            "followUpFormMessage"
+        );
+
+        const submitButton = document.getElementById(
+            "createFollowUpBtn"
+        );
+
+        if (!token) {
+            message.textContent = "Please log in again.";
+            return;
+        }
+
+        if (!quotationId || !followUpDate) {
+            message.textContent = "Please complete all required fields.";
+            return;
+        }
+
+        const selectedDate = new Date(followUpDate);
+
+        if (Number.isNaN(selectedDate.getTime())) {
+            message.textContent = "Please enter a valid follow-up date.";
+            return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Scheduling...";
+
+        message.textContent = "";
+
+        try {
+
+            const response = await fetch(
+                `${API_BASE_URL}/admin/follow-ups`,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+
+                    body: JSON.stringify({
+                        quotationId: Number(quotationId),
+                        followUpDate: followUpDate.replace("T", " ") + ":00",
+                        followUpNote: followUpNote
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || data.status !== "success") {
+                throw new Error(
+                    data.message || "Failed to schedule follow-up."
+                );
+            }
+
+            message.textContent = "Follow-up scheduled successfully!";
+
+            followUpForm.reset();
+
+            await loadFollowUps();
+
+        } catch (error) {
+
+            console.error("Create follow-up error:", error);
+
+            message.textContent = error.message;
+
+        } finally {
+
+            submitButton.disabled = false;
+            submitButton.textContent = "Schedule Follow-Up";
+
+        }
+
+    });
+
+}
+
+// ============================================
+// SEARCH AND FILTER
+// ============================================
+
+if (followUpSearch) {
+    followUpSearch.addEventListener("input", displayFollowUps);
+}
+
+if (followUpStatusFilter) {
+    followUpStatusFilter.addEventListener("change", displayFollowUps);
+}
+
+// ============================================
 // INITIAL DASHBOARD LOAD
 // ============================================
 
@@ -1736,4 +2704,6 @@ if (logoutButton) {
     loadCustomerTrends();
     loadQuotationAnalytics();
     loadQuotationPerformance();
+    loadFollowUps();
+    loadFollowUpActivityHistory();
 }

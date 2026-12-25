@@ -30,12 +30,13 @@
                 <p>ADMINISTRATION</p>
             </div>
 
-           <nav class="admin-navigation">
+            <nav class="admin-navigation">
                 <a href="#dashboard" class="active">Dashboard</a>
                 <a href="#quotations">Quotations</a>
                 <a href="#customers">Customers</a>
                 <a href="#followUps">Follow-Ups</a>
                 <a href="#history">Activity History</a>
+                <a href="#followUpHistory">Follow-Up History</a>
             </nav>
 
             <div class="sidebar-bottom">
@@ -152,16 +153,72 @@
 
             </section>
 
-
             <!-- =========================================
      QUOTATION FOLLOW-UP MANAGEMENT
 ========================================= -->
 
             <section id="followUps" class="dashboard-section">
 
+                <!-- SECTION HEADING -->
                 <div class="section-heading">
                     <h2>Quotation Follow-Up Management</h2>
                     <p>Track customer communication and manage quotation follow-ups.</p>
+                </div>
+
+
+                <!-- FOLLOW-UP NOTIFICATION PANEL -->
+                <div class="admin-panel follow-up-notification-panel">
+
+                    <div class="notification-panel-heading">
+                        <div>
+                            <h3>Follow-Up Alerts</h3>
+                            <p>Important customer follow-up reminders.</p>
+                        </div>
+
+                        <span id="followUpAlertCount" class="notification-count">
+                            0 Alerts
+                        </span>
+                    </div>
+
+                    <div id="followUpNotifications">
+
+                        <p class="notification-empty">
+                            No follow-up alerts available.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- FOLLOW-UP STATISTICS -->
+
+                <div class="follow-up-statistics">
+
+                    <div class="admin-panel follow-up-stat-card">
+                        <h3>Total Follow-Ups</h3>
+                        <p id="totalFollowUps">0</p>
+                    </div>
+
+                    <div class="admin-panel follow-up-stat-card">
+                        <h3>Overdue Follow-Ups</h3>
+                        <p id="overdueFollowUps">0</p>
+                    </div>
+
+                    <div class="admin-panel follow-up-stat-card">
+                        <h3>Due Today</h3>
+                        <p id="dueTodayFollowUps">0</p>
+                    </div>
+
+                    <div class="admin-panel follow-up-stat-card">
+                        <h3>Upcoming Follow-Ups</h3>
+                        <p id="upcomingFollowUps">0</p>
+                    </div>
+
+                    <div class="admin-panel follow-up-stat-card">
+                        <h3>Pending Follow-Ups</h3>
+                        <p id="pendingFollowUps">0</p>
+                    </div>
+
                 </div>
 
                 <!-- CREATE FOLLOW-UP -->
@@ -173,9 +230,11 @@
                     <form id="followUpForm">
 
                         <div class="form-group">
-                            <label for="followUpQuotationId">Quotation ID</label>
-                            <input type="number" id="followUpQuotationId" min="1" placeholder="Enter quotation ID"
-                                required>
+                            <label for="followUpQuotationId">Select Quotation</label>
+
+                            <select id="followUpQuotationId" required>
+                                <option value="">Loading quotations...</option>
+                            </select>
                         </div>
 
                         <div class="form-group">
@@ -223,16 +282,18 @@
                             <tr>
                                 <th>Quotation Reference</th>
                                 <th>Customer</th>
+                                <th>Event</th>
                                 <th>Follow-Up Date</th>
                                 <th>Follow-Up Note</th>
                                 <th>Status</th>
+                                <th>Administrator</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
 
-                        <tbody id="followUpsTableBody">
+                        <tbody id="followUpTableBody">
                             <tr>
-                                <td colspan="6">Loading follow-ups...</td>
+                                <td colspan="8">Loading follow-ups...</td>
                             </tr>
                         </tbody>
 
@@ -523,6 +584,46 @@
 
             </section>
 
+
+            <!-- ============================================
+     FOLLOW-UP ACTIVITY HISTORY
+============================================ -->
+
+            <section id="followUpHistory" class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Follow-up Activity History</h2>
+                    <p>Track follow-up creation, status changes, rescheduling and deletion.</p>
+                </div>
+
+                <div class="table-container">
+
+                    <table class="quotation-table">
+
+                        <thead>
+                            <tr>
+                                <th>Quotation Reference</th>
+                                <th>Customer</th>
+                                <th>Activity</th>
+                                <th>Previous Value</th>
+                                <th>New Value</th>
+                                <th>Updated By</th>
+                                <th>Date &amp; Time</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="followUpActivityTableBody">
+                            <tr>
+                                <td colspan="7">Loading follow-up activity history...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
         </main>
 
     </div>
@@ -707,6 +808,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="JS/admin.js"></script>
+
 
 </body>
 

@@ -1,0 +1,388 @@
+
+/* ==========================================
+   PRIVACY POLICY PAGE
+========================================== */
+
+.privacy-hero {
+    min-height: 55vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: url("../assets/images/privacy-hero.jpg") center/cover no-repeat;
+    color: #FFFFFF;
+}
+
+.privacy-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(35, 15, 24, 0.88),
+        rgba(35, 15, 24, 0.38)
+    );
+}
+
+.privacy-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 750px;
+    padding: 90px 9%;
+}
+
+.privacy-eyebrow,
+.section-eyebrow {
+    display: inline-block;
+    color: #EF7C43;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.privacy-hero h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(42px, 6vw, 68px);
+    margin-bottom: 20px;
+}
+
+.privacy-hero h1 span,
+.privacy-intro-content h2 span,
+.privacy-cta-content h2 span {
+    color: #EF7C43;
+}
+
+.privacy-hero-content p {
+    max-width: 570px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+
+/* ==========================================
+   INTRODUCTION
+========================================== */
+
+.privacy-intro-section {
+    padding: 85px 9%;
+    background: #FAF9F6;
+    text-align: center;
+}
+
+.privacy-intro-content {
+    max-width: 800px;
+    margin: auto;
+}
+
+.privacy-intro-content h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(32px, 4vw, 45px);
+    color: #222222;
+    margin-bottom: 22px;
+}
+
+.privacy-intro-content > p {
+    color: #737373;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.privacy-update {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 25px;
+    background: #FFFFFF;
+    border: 1px solid #EBDDC2;
+}
+
+.privacy-update span {
+    color: #802D48;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.privacy-update p {
+    color: #737373;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+
+/* ==========================================
+   POLICY CONTENT LAYOUT
+========================================== */
+
+.privacy-content-section {
+    padding: 90px 7%;
+    background: #FFFFFF;
+}
+
+.privacy-content-layout {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 65px;
+    align-items: start;
+}
+
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.privacy-sidebar {
+    position: sticky;
+    top: 30px;
+    padding: 30px;
+    background: #FAF9F6;
+    border: 1px solid #EEE8E1;
+}
+
+.privacy-sidebar h3 {
+    font-family: "Playfair Display", serif;
+    color: #602036;
+    font-size: 21px;
+    margin-bottom: 22px;
+}
+
+.privacy-sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.privacy-sidebar li {
+    border-bottom: 1px solid #E9E2DA;
+}
+
+.privacy-sidebar li:last-child {
+    border-bottom: none;
+}
+
+.privacy-sidebar a {
+    display: block;
+    padding: 12px 0;
+    color: #737373;
+    font-size: 12px;
+    line-height: 1.6;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.privacy-sidebar a:hover {
+    color: #802D48;
+    padding-left: 5px;
+}
+
+
+/* ==========================================
+   POLICY ARTICLES
+========================================== */
+
+.privacy-article {
+    position: relative;
+    padding-bottom: 40px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid #EBDDC2;
+    scroll-margin-top: 30px;
+}
+
+.privacy-article:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.privacy-section-number {
+    display: inline-block;
+    margin-bottom: 13px;
+    color: #EF7C43;
+    font-family: "Playfair Display", serif;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.privacy-article h2 {
+    color: #602036;
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    margin-bottom: 18px;
+}
+
+.privacy-article p {
+    color: #737373;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.privacy-article ul {
+    padding-left: 22px;
+    margin: 15px 0 20px;
+}
+
+.privacy-article li {
+    color: #737373;
+    font-size: 13px;
+    line-height: 1.9;
+    padding-left: 5px;
+    margin-bottom: 7px;
+}
+
+.privacy-article li::marker {
+    color: #EF7C43;
+}
+
+
+/* ==========================================
+   CONTACT BOX
+========================================== */
+
+.privacy-contact-box {
+    margin-top: 25px;
+    padding: 28px;
+    background: #FAF9F6;
+    border-left: 3px solid #802D48;
+}
+
+.privacy-contact-box h3 {
+    color: #602036;
+    font-family: "Playfair Display", serif;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.privacy-contact-box p {
+    margin-bottom: 15px;
+}
+
+.privacy-contact-box a {
+    color: #802D48;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.privacy-contact-box a:hover {
+    color: #EF7C43;
+}
+
+
+/* ==========================================
+   FINAL CTA
+========================================== */
+
+.privacy-cta-section {
+    padding: 90px 7%;
+    background: #602036;
+    text-align: center;
+}
+
+.privacy-cta-content {
+    max-width: 720px;
+    margin: auto;
+}
+
+.privacy-cta-content h2 {
+    color: #FFFFFF;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(32px, 4vw, 45px);
+    margin-bottom: 20px;
+}
+
+.privacy-cta-content p {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.privacy-cta-btn {
+    display: inline-block;
+    padding: 15px 30px;
+    background: #EF7C43;
+    color: #FFFFFF;
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.privacy-cta-btn:hover {
+    background: #FFFFFF;
+    color: #602036;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 950px) {
+
+    .privacy-content-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .privacy-sidebar {
+        position: static;
+    }
+
+    .privacy-sidebar ul {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 25px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .privacy-hero {
+        min-height: 430px;
+    }
+
+    .privacy-hero-content {
+        padding: 75px 7%;
+    }
+
+    .privacy-hero h1 {
+        font-size: 44px;
+    }
+
+    .privacy-intro-section {
+        padding: 70px 7%;
+    }
+
+    .privacy-content-section {
+        padding: 65px 6%;
+    }
+
+    .privacy-sidebar {
+        padding: 22px;
+    }
+
+    .privacy-sidebar ul {
+        grid-template-columns: 1fr;
+    }
+
+    .privacy-article h2 {
+        font-size: 24px;
+    }
+
+    .privacy-article p,
+    .privacy-article li {
+        font-size: 12px;
+    }
+
+    .privacy-cta-section {
+        padding: 70px 7%;
+    }
+
+}

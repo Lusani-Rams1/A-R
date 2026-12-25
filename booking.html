@@ -1,12 +1,538 @@
 <!DOCTYPE html>
-<html lang='en'>
+<html lang="en">
+
 <head>
-    <meta charset='utf-8'>
-    <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <title>Page Title</title>
-    <link rel='stylesheet' href='CSS/main.css'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Submit your event booking request with A&R Events. Tell us about your upcoming celebration and let us help you plan it.">
+
+    <title>Book Your Event | A&R Events</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="CSS/main.css">
+    <link rel="stylesheet" href="CSS/responsive.css">
+    <link rel="stylesheet" href="CSS/booking.css">
 </head>
+
 <body>
+
+    <!-- NAVIGATION -->
+
     
+<!-- HEADER -->
+<header class="site-header">
+
+    <nav class="navbar container" aria-label="Main navigation">
+
+        <!-- Brand -->
+        <a href="index.html" class="brand">
+            <img
+                src="assets/branding/logo.png"
+                alt="A&R Events Logo"
+                class="brand-logo"
+            >
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="navMenu"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Navigation Links -->
+        <div class="nav-menu" id="navMenu">
+
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">About Us</a>
+            <a href="services.html" class="nav-link">Services</a>
+            <a href="packages.html" class="nav-link">Packages</a>
+            <a href="gallery.html" class="nav-link">Gallery</a>
+            <a href="contact.html" class="nav-link active">Contact</a>
+
+            <a href="quotation.html" class="nav-cta">
+                Request a Quote
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+    <!-- BOOKING HERO -->
+
+    <section class="booking-hero">
+
+        <div class="booking-hero-overlay"></div>
+
+        <div class="booking-hero-content">
+
+            <span class="booking-eyebrow">LET'S PLAN SOMETHING SPECIAL</span>
+
+            <h1>Let's Make Your Event <span>Happen.</span></h1>
+
+            <p>
+                Tell us about your upcoming event and what you have in mind.
+                Our team will review your request and get in touch to discuss
+                the next steps.
+            </p>
+
+            <a href="#booking-form" class="booking-hero-btn">
+                Start Your Booking
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- BOOKING INTRO -->
+
+    <section class="booking-intro-section">
+
+        <div class="booking-intro-content">
+
+            <span class="section-eyebrow">YOUR EVENT STARTS HERE</span>
+
+            <h2>Every Great Event Begins With <span>A Plan.</span></h2>
+
+            <p>
+                Whether you're planning a birthday celebration, wedding,
+                corporate function or private gathering, we'd love to hear
+                about your plans.
+            </p>
+
+            <p>
+                Complete the booking request form below with as much detail
+                as possible. Submitting a request does not automatically
+                confirm a booking. We will contact you to discuss
+                availability and arrangements.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- BOOKING FORM SECTION -->
+
+    <section class="booking-form-section" id="booking-form">
+
+        <div class="booking-layout">
+
+            <!-- FORM INTRODUCTION -->
+
+            <div class="booking-side-content">
+
+                <span class="section-eyebrow">BOOK WITH A&R EVENTS</span>
+
+                <h2>Tell Us About Your <span>Event.</span></h2>
+
+                <p>
+                    Share a few details about your event so we can better
+                    understand your requirements and help you plan your
+                    celebration.
+                </p>
+
+                <div class="booking-info-item">
+                    <span class="booking-info-number">01</span>
+                    <div>
+                        <h3>Share Your Details</h3>
+                        <p>Tell us who you are and how to reach you.</p>
+                    </div>
+                </div>
+
+                <div class="booking-info-item">
+                    <span class="booking-info-number">02</span>
+                    <div>
+                        <h3>Describe Your Event</h3>
+                        <p>Give us the date, venue and type of event.</p>
+                    </div>
+                </div>
+
+                <div class="booking-info-item">
+                    <span class="booking-info-number">03</span>
+                    <div>
+                        <h3>Let's Discuss</h3>
+                        <p>We'll get in touch to discuss your request.</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- BOOKING FORM -->
+
+            <div class="booking-form-wrapper">
+
+                <div class="booking-form-heading">
+                    <span class="section-eyebrow">BOOKING REQUEST</span>
+                    <h2>Event Details</h2>
+                    <p>Fields marked with * are required.</p>
+                </div>
+
+                <form class="booking-form" id="eventBookingForm">
+
+                    <!-- PERSONAL INFORMATION -->
+
+                    <div class="form-section-heading">
+                        <h3>Personal Information</h3>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" placeholder="Enter your full name"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="preferredContact">Preferred Contact Method</label>
+                            <select id="preferredContact" name="preferredContact">
+                                <option value="">Select contact method</option>
+                                <option value="Phone">Phone Call</option>
+                                <option value="WhatsApp">WhatsApp</option>
+                                <option value="Email">Email</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <!-- EVENT INFORMATION -->
+
+                    <div class="form-section-heading">
+                        <h3>Event Information</h3>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="eventType">Type of Event *</label>
+                            <select id="eventType" name="eventType" required>
+                                <option value="">Select event type</option>
+                                <option value="Wedding">Wedding</option>
+                                <option value="Birthday">Birthday Celebration</option>
+                                <option value="Corporate">Corporate Event</option>
+                                <option value="Baby Shower">Baby Shower</option>
+                                <option value="Graduation">Graduation</option>
+                                <option value="Private Party">Private Party</option>
+                                <option value="Traditional Event">Traditional Event</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventDate">Preferred Event Date *</label>
+                            <input type="date" id="eventDate" name="eventDate" required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="guestCount">Estimated Number of Guests *</label>
+                            <input type="number" id="guestCount" name="guestCount" min="1" placeholder="e.g. 100"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventDuration">Event Duration</label>
+                            <select id="eventDuration" name="eventDuration">
+                                <option value="">Select duration</option>
+                                <option value="Less than 4 hours">Less than 4 hours</option>
+                                <option value="4-6 hours">4–6 hours</option>
+                                <option value="6-8 hours">6–8 hours</option>
+                                <option value="Full day">Full day</option>
+                                <option value="Multiple days">Multiple days</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventLocation">Event Location / Venue *</label>
+                        <input type="text" id="eventLocation" name="eventLocation"
+                            placeholder="Enter venue or event location" required>
+                    </div>
+
+
+                    <!-- SERVICE REQUIREMENTS -->
+
+                    <div class="form-section-heading">
+                        <h3>Services Required</h3>
+                    </div>
+
+                    <p class="form-helper-text">
+                        Select the services you are interested in.
+                    </p>
+
+                    <div class="booking-services-grid">
+
+                        <label class="booking-service-option">
+                            <input type="checkbox" name="services" value="Event Decoration">
+                            <span>Event Decoration</span>
+                        </label>
+
+                        <label class="booking-service-option">
+                            <input type="checkbox" name="services" value="Catering">
+                            <span>Catering</span>
+                        </label>
+
+                        <label class="booking-service-option">
+                            <input type="checkbox" name="services" value="Balloon Decorations">
+                            <span>Balloon Decorations</span>
+                        </label>
+
+                        <label class="booking-service-option">
+                            <input type="checkbox" name="services" value="Stage and Backdrops">
+                            <span>Stage & Backdrops</span>
+                        </label>
+
+                        <label class="booking-service-option">
+                            <input type="checkbox" name="services" value="Spit Braai">
+                            <span>Spit Braai</span>
+                        </label>
+
+                        <label class="booking-service-option">
+                            <input type="checkbox" name="services" value="Cocktail Bar">
+                            <span>Cocktail Bar</span>
+                        </label>
+
+                        <label class="booking-service-option">
+                            <input type="checkbox" name="services" value="Equipment Hire">
+                            <span>Equipment Hire</span>
+                        </label>
+
+                        <label class="booking-service-option">
+                            <input type="checkbox" name="services" value="Event Planning">
+                            <span>Event Planning</span>
+                        </label>
+
+                    </div>
+
+
+                    <!-- BUDGET AND ADDITIONAL INFORMATION -->
+
+                    <div class="form-section-heading">
+                        <h3>Additional Information</h3>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budget">Estimated Budget (Optional)</label>
+                        <select id="budget" name="budget">
+                            <option value="">Select estimated budget</option>
+                            <option value="Below R5,000">Below R5,000</option>
+                            <option value="R5,000 - R10,000">R5,000 – R10,000</option>
+                            <option value="R10,000 - R20,000">R10,000 – R20,000</option>
+                            <option value="R20,000 - R50,000">R20,000 – R50,000</option>
+                            <option value="Above R50,000">Above R50,000</option>
+                            <option value="Not sure yet">Not sure yet</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventMessage">Tell Us More About Your Event</label>
+                        <textarea id="eventMessage" name="eventMessage" rows="5"
+                            placeholder="Describe your ideas, preferences or any special requirements..."></textarea>
+                    </div>
+
+                    <label class="booking-terms">
+                        <input type="checkbox" id="bookingConsent" required>
+                        <span>
+                            I agree that A&R Events may contact me regarding
+                            this booking request. *
+                        </span>
+                    </label>
+
+                    <button type="submit" class="booking-submit-btn">
+                        Submit Booking Request
+                    </button>
+
+                    <p class="booking-form-note">
+                        Submitting this form is a request only and does not
+                        guarantee booking confirmation.
+                    </p>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL CTA -->
+
+    <section class="booking-cta-section">
+
+        <div class="booking-cta-content">
+
+            <span class="section-eyebrow">HAVE QUESTIONS?</span>
+
+            <h2>Need Help Planning Your <span>Event?</span></h2>
+
+            <p>
+                Get in touch with our team if you need assistance
+                before submitting your booking request.
+            </p>
+
+            <a href="contact.html" class="booking-cta-btn">
+                Contact Our Team
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+                <!-- Brand -->
+                <div class="footer-brand">
+
+                    <a href="index.html" class="footer-logo">
+                        <img src="assets/branding/logo.png" alt="A&R Events Logo">
+                    </a>
+
+                    <p>
+                        Bringing your celebrations to life through
+                        event decoration, catering and hospitality.
+                        Let's create moments worth remembering.
+                    </p>
+
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Facebook">Facebook</a>
+                        <a href="#" aria-label="Instagram">Instagram</a>
+                        <a href="#" aria-label="TikTok">TikTok</a>
+                        <a href="#" aria-label="WhatsApp">WhatsApp</a>
+                    </div>
+
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-column">
+
+                    <h4>Quick Links</h4>
+
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="packages.html">Packages</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+
+                </div>
+
+                <!-- Services -->
+                <div class="footer-column">
+
+                    <h4>Our Services</h4>
+
+                    <ul>
+                        <li><a href="services.html">Event Decoration</a></li>
+                        <li><a href="services.html">Catering</a></li>
+                        <li><a href="services.html">Balloon Decorations</a></li>
+                        <li><a href="services.html">Stage & Backdrops</a></li>
+                        <li><a href="services.html">Spit Braai</a></li>
+                        <li><a href="services.html">Equipment Hire</a></li>
+                    </ul>
+
+                </div>
+
+                <!-- Contact -->
+                <div class="footer-column footer-contact">
+
+                    <h4>Get In Touch</h4>
+
+                    <p>
+                        Have an event in mind? We'd love to
+                        hear from you.
+                    </p>
+
+                    <a href="quotation.html" class="footer-contact-link">
+                        Request a Quote &rarr;
+                    </a>
+
+                    <a href="contact.html" class="footer-contact-link">
+                        Contact A&R Events &rarr;
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+
+                <p>
+                    &copy; <span id="currentYear"></span>
+                    A&R Events. All Rights Reserved.
+                </p>
+
+                <div class="footer-bottom-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms & Conditions</a>
+                </div>
+
+                <p class="footer-credit">
+                    Designed with care.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <script src="JS/main.js"></script>
+
 </body>
+
 </html>

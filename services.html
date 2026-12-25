@@ -1,12 +1,785 @@
 <!DOCTYPE html>
-<html lang='en'>
+<html lang="en">
 <head>
-    <meta charset='utf-8'>
-    <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <title>Page Title</title>
-    <link rel='stylesheet' href='CSS/main.css'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore A&R Events services including event decoration, catering, balloon decorations, equipment hire, spit braai, cocktail bar and event planning.">
+
+    <meta name="theme-color" content="#802D48">
+
+    <title>Our Services | A&R Events</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="CSS/main.css">
+    <link rel="stylesheet" href="CSS/responsive.css">
+    <link rel="stylesheet" href="CSS/services.css">
 </head>
+
 <body>
-    
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <nav class="navbar container" aria-label="Main navigation">
+
+            <a href="index.html" class="brand">
+                <img
+                    src="assets/branding/logo.png"
+                    alt="A&R Events Logo"
+                    class="brand-logo"
+                >
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="navMenu"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-menu" id="navMenu">
+
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About Us</a>
+                <a href="services.html" class="nav-link active">Services</a>
+                <a href="packages.html" class="nav-link">Packages</a>
+                <a href="gallery.html" class="nav-link">Gallery</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+
+                <a href="quotation.html" class="nav-cta">
+                    Request a Quote
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="services-page">
+
+        <!-- HERO SECTION -->
+        <section class="services-hero">
+
+            <div class="services-hero-overlay"></div>
+
+            <div class="container services-hero-content">
+
+                <span class="services-eyebrow">
+                    WHAT WE OFFER
+                </span>
+
+                <h1>
+                    Services designed
+                    <span>for unforgettable occasions.</span>
+                </h1>
+
+                <p>
+                    From beautiful event styling and delicious catering
+                    to equipment hire and hospitality, we bring the
+                    essential elements of your celebration together.
+                </p>
+
+                <div class="services-hero-actions">
+
+                    <a href="#our-services" class="btn btn-primary">
+                        Explore Our Services
+                    </a>
+
+                    <a href="quotation.html" class="btn btn-outline">
+                        Request a Quote
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="services-hero-bottom">
+                <span>EVENTS • CATERING • HOSPITALITY</span>
+                <span>OUR SERVICES</span>
+            </div>
+
+        </section>
+
+
+        <!-- INTRODUCTION -->
+        <section class="services-intro-section">
+
+            <div class="container services-intro-content">
+
+                <span class="section-eyebrow">
+                    EVERYTHING IN ONE PLACE
+                </span>
+
+                <h2>
+                    Your event vision.
+                    <span>Our range of services.</span>
+                </h2>
+
+                <p>
+                    Every event has its own personality, atmosphere
+                    and requirements. That's why A&R Events offers
+                    a range of services that can be arranged around
+                    your occasion.
+                </p>
+
+                <p>
+                    Whether you need one particular service or a
+                    combination of different offerings, we're here
+                    to help you explore the possibilities.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SERVICES GRID -->
+        <section class="services-list-section" id="our-services">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-eyebrow">
+                        EXPLORE OUR OFFERINGS
+                    </span>
+
+                    <h2>
+                        What we can do
+                        <span>for your event.</span>
+                    </h2>
+
+                    <p>
+                        Discover our event, catering and hospitality
+                        services.
+                    </p>
+
+                </div>
+
+
+                <div class="services-detail-grid">
+
+                    <!-- SERVICE 01 -->
+                    <article class="service-detail-card">
+
+                        <div class="service-detail-image service-img-decoration">
+
+                            <span class="service-detail-number">01</span>
+
+                            <span class="service-detail-label">
+                                EVENT STYLING
+                            </span>
+
+                        </div>
+
+                        <div class="service-detail-content">
+
+                            <span class="service-category">
+                                CREATIVE EVENT DESIGN
+                            </span>
+
+                            <h3>Event Decoration</h3>
+
+                            <p>
+                                Transform your venue into a beautiful
+                                setting that reflects the atmosphere
+                                and style you envision for your event.
+                            </p>
+
+                            <ul>
+                                <li>Table and venue decorations</li>
+                                <li>Event styling and arrangements</li>
+                                <li>Customised decorative setups</li>
+                                <li>Special occasion decorations</li>
+                            </ul>
+
+                            <a href="quotation.html" class="service-detail-link">
+                                Enquire About This Service
+                                <span>&rarr;</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- SERVICE 02 -->
+                    <article class="service-detail-card">
+
+                        <div class="service-detail-image service-img-catering">
+
+                            <span class="service-detail-number">02</span>
+
+                            <span class="service-detail-label">
+                                FOOD & HOSPITALITY
+                            </span>
+
+                        </div>
+
+                        <div class="service-detail-content">
+
+                            <span class="service-category">
+                                FOOD EXPERIENCES
+                            </span>
+
+                            <h3>Catering Services</h3>
+
+                            <p>
+                                Complement your celebration with
+                                catering arrangements suited to
+                                your event and guest requirements.
+                            </p>
+
+                            <ul>
+                                <li>Event catering</li>
+                                <li>Food arrangements</li>
+                                <li>Private function catering</li>
+                                <li>Custom catering requirements</li>
+                            </ul>
+
+                            <a href="quotation.html" class="service-detail-link">
+                                Enquire About This Service
+                                <span>&rarr;</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- SERVICE 03 -->
+                    <article class="service-detail-card">
+
+                        <div class="service-detail-image service-img-balloons">
+
+                            <span class="service-detail-number">03</span>
+
+                            <span class="service-detail-label">
+                                CREATIVE DECOR
+                            </span>
+
+                        </div>
+
+                        <div class="service-detail-content">
+
+                            <span class="service-category">
+                                CELEBRATION STYLING
+                            </span>
+
+                            <h3>Balloon Decorations</h3>
+
+                            <p>
+                                Add colour, character and personality
+                                to your celebration with decorative
+                                balloon arrangements.
+                            </p>
+
+                            <ul>
+                                <li>Balloon arrangements</li>
+                                <li>Balloon arches</li>
+                                <li>Balloon backdrops</li>
+                                <li>Custom balloon installations</li>
+                            </ul>
+
+                            <a href="quotation.html" class="service-detail-link">
+                                Enquire About This Service
+                                <span>&rarr;</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- SERVICE 04 -->
+                    <article class="service-detail-card">
+
+                        <div class="service-detail-image service-img-stage">
+
+                            <span class="service-detail-number">04</span>
+
+                            <span class="service-detail-label">
+                                EVENT PRODUCTION
+                            </span>
+
+                        </div>
+
+                        <div class="service-detail-content">
+
+                            <span class="service-category">
+                                EVENT SETUPS
+                            </span>
+
+                            <h3>Stage & Backdrops</h3>
+
+                            <p>
+                                Create an impressive focal point
+                                for your event with carefully
+                                arranged stages and backdrops.
+                            </p>
+
+                            <ul>
+                                <li>Stage arrangements</li>
+                                <li>Decorative backdrops</li>
+                                <li>Celebration focal points</li>
+                                <li>Customised event setups</li>
+                            </ul>
+
+                            <a href="quotation.html" class="service-detail-link">
+                                Enquire About This Service
+                                <span>&rarr;</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- SERVICE 05 -->
+                    <article class="service-detail-card">
+
+                        <div class="service-detail-image service-img-spitbraai">
+
+                            <span class="service-detail-number">05</span>
+
+                            <span class="service-detail-label">
+                                OUTDOOR CATERING
+                            </span>
+
+                        </div>
+
+                        <div class="service-detail-content">
+
+                            <span class="service-category">
+                                FOOD & CELEBRATIONS
+                            </span>
+
+                            <h3>Spit Braai</h3>
+
+                            <p>
+                                Bring guests together with a spit
+                                braai experience suited to gatherings,
+                                celebrations and special occasions.
+                            </p>
+
+                            <ul>
+                                <li>Spit braai services</li>
+                                <li>Outdoor event catering</li>
+                                <li>Celebration catering arrangements</li>
+                                <li>Custom event requirements</li>
+                            </ul>
+
+                            <a href="quotation.html" class="service-detail-link">
+                                Enquire About This Service
+                                <span>&rarr;</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- SERVICE 06 -->
+                    <article class="service-detail-card">
+
+                        <div class="service-detail-image service-img-bar">
+
+                            <span class="service-detail-number">06</span>
+
+                            <span class="service-detail-label">
+                                BAR & HOSPITALITY
+                            </span>
+
+                        </div>
+
+                        <div class="service-detail-content">
+
+                            <span class="service-category">
+                                HOSPITALITY EXPERIENCES
+                            </span>
+
+                            <h3>Cocktail Bar Services</h3>
+
+                            <p>
+                                Add a hospitality element to your
+                                celebration with cocktail bar
+                                arrangements suited to your event.
+                            </p>
+
+                            <ul>
+                                <li>Cocktail bar setups</li>
+                                <li>Bar presentation</li>
+                                <li>Event beverage service arrangements</li>
+                                <li>Custom bar requirements</li>
+                            </ul>
+
+                            <a href="quotation.html" class="service-detail-link">
+                                Enquire About This Service
+                                <span>&rarr;</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- SERVICE 07 -->
+                    <article class="service-detail-card">
+
+                        <div class="service-detail-image service-img-equipment">
+
+                            <span class="service-detail-number">07</span>
+
+                            <span class="service-detail-label">
+                                EVENT EQUIPMENT
+                            </span>
+
+                        </div>
+
+                        <div class="service-detail-content">
+
+                            <span class="service-category">
+                                EQUIPMENT & SETUPS
+                            </span>
+
+                            <h3>Equipment Hire</h3>
+
+                            <p>
+                                Arrange event equipment to support
+                                the setup and practical requirements
+                                of your occasion.
+                            </p>
+
+                            <ul>
+                                <li>Event equipment hire</li>
+                                <li>Function setup requirements</li>
+                                <li>Event furniture options</li>
+                                <li>Equipment arrangements based on availability</li>
+                            </ul>
+
+                            <a href="quotation.html" class="service-detail-link">
+                                Enquire About This Service
+                                <span>&rarr;</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- SERVICE 08 -->
+                    <article class="service-detail-card">
+
+                        <div class="service-detail-image service-img-planning">
+
+                            <span class="service-detail-number">08</span>
+
+                            <span class="service-detail-label">
+                                CUSTOM EXPERIENCES
+                            </span>
+
+                        </div>
+
+                        <div class="service-detail-content">
+
+                            <span class="service-category">
+                                EVENT COORDINATION
+                            </span>
+
+                            <h3>Event Planning & Custom Services</h3>
+
+                            <p>
+                                Bring your ideas together with
+                                event arrangements based on your
+                                specific vision and requirements.
+                            </p>
+
+                            <ul>
+                                <li>Event planning discussions</li>
+                                <li>Service combinations</li>
+                                <li>Custom event requirements</li>
+                                <li>Personalised quotations</li>
+                            </ul>
+
+                            <a href="quotation.html" class="service-detail-link">
+                                Enquire About This Service
+                                <span>&rarr;</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- OUR APPROACH -->
+        <section class="services-approach-section">
+
+            <div class="container">
+
+                <div class="services-approach-heading">
+
+                    <span class="section-eyebrow">
+                        HOW WE WORK
+                    </span>
+
+                    <h2>
+                        Bringing your ideas
+                        <span>together, step by step.</span>
+                    </h2>
+
+                    <p>
+                        We make it easier to start planning your event
+                        by keeping the process clear and straightforward.
+                    </p>
+
+                </div>
+
+
+                <div class="services-process-grid">
+
+                    <article class="services-process-card">
+
+                        <span class="process-number">01</span>
+
+                        <h3>Tell Us Your Vision</h3>
+
+                        <p>
+                            Share your event type, ideas, date
+                            and the services you are interested in.
+                        </p>
+
+                    </article>
+
+
+                    <article class="services-process-card">
+
+                        <span class="process-number">02</span>
+
+                        <h3>Explore Your Options</h3>
+
+                        <p>
+                            Discuss the available services and
+                            arrangements that suit your occasion.
+                        </p>
+
+                    </article>
+
+
+                    <article class="services-process-card">
+
+                        <span class="process-number">03</span>
+
+                        <h3>Receive a Quote</h3>
+
+                        <p>
+                            Request a quotation based on your
+                            event details and requirements.
+                        </p>
+
+                    </article>
+
+
+                    <article class="services-process-card">
+
+                        <span class="process-number">04</span>
+
+                        <h3>Bring It to Life</h3>
+
+                        <p>
+                            Work towards bringing your event
+                            vision together with A&R Events.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOM EVENT CTA -->
+        <section class="services-custom-section">
+
+            <div class="container services-custom-content">
+
+                <span class="services-eyebrow">
+                    YOUR EVENT, YOUR WAY
+                </span>
+
+                <h2>
+                    Need more than
+                    <span>one service?</span>
+                </h2>
+
+                <p>
+                    Combine different services to create an event
+                    experience that suits your needs. Tell us what
+                    you have in mind and we'll help you explore
+                    the possibilities.
+                </p>
+
+                <div class="services-custom-actions">
+
+                    <a href="quotation.html" class="btn btn-light">
+                        Request a Custom Quote
+                        <span>&rarr;</span>
+                    </a>
+
+                    <a href="packages.html" class="services-custom-link">
+                        Explore Our Packages
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+
+                    <a href="index.html" class="footer-logo">
+
+                        <img
+                            src="assets/branding/logo.png"
+                            alt="A&R Events Logo"
+                        >
+
+                    </a>
+
+                    <p>
+                        Bringing your celebrations to life through
+                        event decoration, catering and hospitality.
+                        Let's create moments worth remembering.
+                    </p>
+
+                    <div class="footer-socials">
+
+                        <a href="#" aria-label="Facebook">Facebook</a>
+                        <a href="#" aria-label="Instagram">Instagram</a>
+                        <a href="#" aria-label="TikTok">TikTok</a>
+                        <a href="#" aria-label="WhatsApp">WhatsApp</a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h4>Quick Links</h4>
+
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="packages.html">Packages</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h4>Our Services</h4>
+
+                    <ul>
+                        <li><a href="#our-services">Event Decoration</a></li>
+                        <li><a href="#our-services">Catering</a></li>
+                        <li><a href="#our-services">Balloon Decorations</a></li>
+                        <li><a href="#our-services">Stage & Backdrops</a></li>
+                        <li><a href="#our-services">Spit Braai</a></li>
+                        <li><a href="#our-services">Equipment Hire</a></li>
+                    </ul>
+
+                </div>
+
+
+                <div class="footer-column footer-contact">
+
+                    <h4>Get In Touch</h4>
+
+                    <p>
+                        Have an event in mind? We'd love to
+                        hear from you.
+                    </p>
+
+                    <a href="quotation.html" class="footer-contact-link">
+                        Request a Quote &rarr;
+                    </a>
+
+                    <a href="contact.html" class="footer-contact-link">
+                        Contact A&R Events &rarr;
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    &copy; <span id="currentYear"></span>
+                    A&R Events. All Rights Reserved.
+                </p>
+
+                <div class="footer-bottom-links">
+
+                    <a href="privacy.html">Privacy Policy</a>
+
+                    <a href="terms.html">Terms & Conditions</a>
+
+                </div>
+
+                <p class="footer-credit">
+                    Designed with care.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="JS/main.js"></script>
+
 </body>
 </html>

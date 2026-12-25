@@ -1,0 +1,659 @@
+
+/* =========================================
+   A&R EVENTS - ABOUT PAGE
+========================================= */
+
+.about-page {
+    overflow: hidden;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.about-hero {
+    min-height: 650px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(34, 20, 27, 0.88),
+            rgba(34, 20, 27, 0.45)
+        ),
+        url("../assets/images/about-hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+    color: #FFFFFF;
+}
+
+.about-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgba(34, 20, 27, 0.35),
+        transparent 60%
+    );
+}
+
+.about-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    width: 100%;
+    padding-top: 90px;
+    padding-bottom: 110px;
+}
+
+.about-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #EBDDC2;
+    margin-bottom: 25px;
+}
+
+.about-hero h1 {
+    max-width: 850px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.12;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+.about-hero h1 span {
+    display: block;
+    color: #EBDDC2;
+    font-style: italic;
+}
+
+.about-hero-content > p {
+    max-width: 570px;
+    font-size: 16px;
+    line-height: 1.9;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 35px;
+}
+
+.about-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.about-hero-bottom {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1200px, calc(100% - 40px));
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #FFFFFF;
+}
+
+
+/* =========================================
+   STORY SECTION
+========================================= */
+
+.about-story-section {
+    padding: 110px 0;
+    background: #FAF9F6;
+}
+
+.about-story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 90px;
+}
+
+.about-story-visual {
+    position: relative;
+    min-height: 570px;
+}
+
+.story-image-main {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 85%;
+    height: 500px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(96, 32, 54, 0.9),
+            rgba(34, 34, 34, 0.75)
+        ),
+        url("../assets/images/about-story.jpg");
+
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 35px;
+    color: #FFFFFF;
+}
+
+.story-image-main > span {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #EBDDC2;
+}
+
+.story-image-main div {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    line-height: 1.2;
+}
+
+.story-image-accent {
+    position: absolute;
+    width: 75%;
+    height: 430px;
+    right: 0;
+    bottom: 0;
+    border: 2px solid #802D48;
+    z-index: -1;
+}
+
+.story-image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background: #802D48;
+    color: #FFFFFF;
+    padding: 15px 25px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.about-story-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 500;
+    line-height: 1.2;
+    color: #222222;
+    margin: 20px 0 25px;
+}
+
+.about-story-content h2 span {
+    display: block;
+    color: #802D48;
+    font-style: italic;
+}
+
+.about-story-content p {
+    color: #737373;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.about-story-content .story-intro {
+    color: #333333;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.about-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+    color: #802D48;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.about-text-link span {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.about-text-link:hover span {
+    transform: translateX(5px);
+}
+
+
+/* =========================================
+   OFFERINGS SECTION
+========================================= */
+
+.about-offerings-section {
+    padding: 110px 0;
+    background: #FFFFFF;
+}
+
+.about-offerings-section .section-heading {
+    max-width: 700px;
+    margin: 0 auto 60px;
+    text-align: center;
+}
+
+.about-offerings-section .section-heading h2,
+.about-values-section .section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 500;
+    line-height: 1.25;
+    color: #222222;
+    margin: 18px 0;
+}
+
+.about-offerings-section .section-heading h2 span,
+.about-values-section .section-heading h2 span {
+    color: #802D48;
+    font-style: italic;
+}
+
+.about-offerings-section .section-heading p,
+.about-values-section .section-heading p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #737373;
+}
+
+.about-offerings-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.about-offering-card {
+    position: relative;
+    min-height: 260px;
+    padding: 35px 30px;
+    background: #FAF9F6;
+    border: 1px solid #EFEAE5;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-offering-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(34, 34, 34, 0.07);
+}
+
+.offering-number {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #B5A59D;
+}
+
+.offering-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #F0E3E5;
+    color: #802D48;
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+.about-offering-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #222222;
+    margin-bottom: 12px;
+}
+
+.about-offering-card p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #737373;
+}
+
+.about-offerings-footer {
+    text-align: center;
+    margin-top: 50px;
+}
+
+
+/* =========================================
+   MISSION & VISION
+========================================= */
+
+.mission-vision-section {
+    padding: 100px 0;
+    background: #FAF9F6;
+}
+
+.mission-vision-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.mission-card,
+.vision-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 330px;
+    padding: 55px 45px;
+}
+
+.mission-card {
+    background: #802D48;
+    color: #FFFFFF;
+}
+
+.vision-card {
+    background: #222222;
+    color: #FFFFFF;
+}
+
+.mission-card .section-eyebrow,
+.vision-card .section-eyebrow {
+    color: #EBDDC2;
+}
+
+.mission-card h2,
+.vision-card h2 {
+    position: relative;
+    z-index: 1;
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 500;
+    margin: 20px 0;
+}
+
+.mission-card p,
+.vision-card p {
+    position: relative;
+    z-index: 1;
+    max-width: 450px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.mission-decoration {
+    position: absolute;
+    right: 20px;
+    bottom: -45px;
+    font-family: 'Playfair Display', serif;
+    font-size: 180px;
+    color: rgba(255, 255, 255, 0.06);
+}
+
+
+/* =========================================
+   VALUES SECTION
+========================================= */
+
+.about-values-section {
+    padding: 110px 0;
+    background: #FFFFFF;
+}
+
+.about-values-section .section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 55px;
+}
+
+.about-values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.about-value {
+    padding: 30px 25px;
+    border-top: 2px solid #802D48;
+    background: #FAF9F6;
+}
+
+.value-number {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    color: #C9AEB5;
+    margin-bottom: 25px;
+}
+
+.about-value h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    color: #222222;
+    margin-bottom: 12px;
+}
+
+.about-value p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #737373;
+}
+
+
+/* =========================================
+   CALL TO ACTION
+========================================= */
+
+.about-cta-section {
+    position: relative;
+    padding: 100px 0;
+    background:
+        linear-gradient(
+            rgba(96, 32, 54, 0.93),
+            rgba(96, 32, 54, 0.93)
+        ),
+        url("../assets/images/about-cta.jpg");
+
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+    color: #FFFFFF;
+}
+
+.about-cta-content {
+    max-width: 800px;
+}
+
+.about-cta-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 55px);
+    line-height: 1.2;
+    font-weight: 500;
+    margin: 20px 0;
+}
+
+.about-cta-content h2 span {
+    display: block;
+    color: #EBDDC2;
+    font-style: italic;
+}
+
+.about-cta-content > p {
+    max-width: 600px;
+    margin: 0 auto 35px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.about-cta-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.about-cta-link {
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid #EBDDC2;
+    padding-bottom: 5px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 992px) {
+
+    .about-story-grid {
+        gap: 45px;
+    }
+
+    .about-offerings-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-story-visual {
+        min-height: 480px;
+    }
+
+    .story-image-main {
+        height: 420px;
+    }
+
+    .story-image-accent {
+        height: 370px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .about-hero {
+        min-height: 600px;
+    }
+
+    .about-hero-content {
+        padding-top: 70px;
+        padding-bottom: 90px;
+    }
+
+    .about-hero-bottom {
+        font-size: 8px;
+    }
+
+    .about-story-section,
+    .about-offerings-section,
+    .about-values-section {
+        padding: 75px 0;
+    }
+
+    .about-story-grid {
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+
+    .about-story-visual {
+        min-height: 500px;
+        max-width: 550px;
+        width: 100%;
+    }
+
+    .story-image-main {
+        width: 88%;
+        height: 440px;
+    }
+
+    .story-image-accent {
+        height: 400px;
+    }
+
+    .mission-vision-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mission-card,
+    .vision-card {
+        min-height: 280px;
+        padding: 40px 30px;
+    }
+
+    .about-values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .about-hero {
+        min-height: 560px;
+    }
+
+    .about-hero h1 {
+        font-size: 42px;
+    }
+
+    .about-hero-content > p {
+        font-size: 14px;
+    }
+
+    .about-hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .about-hero-bottom {
+        letter-spacing: 1px;
+    }
+
+    .about-story-visual {
+        min-height: 400px;
+    }
+
+    .story-image-main {
+        height: 350px;
+        padding: 25px;
+    }
+
+    .story-image-main div {
+        font-size: 32px;
+    }
+
+    .story-image-accent {
+        height: 320px;
+    }
+
+    .about-offerings-grid,
+    .about-values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-offering-card {
+        min-height: 220px;
+    }
+
+    .about-cta-actions {
+        flex-direction: column;
+    }
+
+    .about-cta-content h2 {
+        font-size: 36px;
+    }
+
+}
